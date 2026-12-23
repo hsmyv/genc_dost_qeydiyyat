@@ -1,1441 +1,531 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gənc DOST - Qeydiyyat Veb-Forması</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
-    <style>
-        body {
-            background-color: #f4f6f9;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding-top: 2rem;
-            padding-bottom: 3rem;
-        }
-        .breadcrumb-nav { 
-            background: #fff; 
-            border-radius: 10px; 
-            padding: 1rem 2rem; 
-            margin-bottom: 2rem; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
-        }
-        .breadcrumb-nav a { color: #666; text-decoration: none; }
-        .breadcrumb-nav span { color: rgba(215, 9, 139, .85); font-weight: 600; }
-
-        .qeydiyyat-sidebar {
-            background: #fff; 
-            border-radius: 13px; 
-            padding: 2rem; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            position: sticky;
-            top: 20px;
-        }
-        .qeydiyyat-icon {
-            width: 60px; height: 60px; 
-            background: rgba(215, 9, 139, .85); 
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; 
-            color: #fff; font-size: 1.6rem; margin-bottom: 1rem;
-        }
-        .qeydiyyat-baslik { font-size: 1.6rem; font-weight: 700; color: rgba(215, 9, 139, .85); margin-bottom: 0.8rem; }
-        .qeydiyyat-text { color: #555; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem; }
-        
-        .sidebar-nav-btn {
-            display: flex; align-items: center; width: 100%; padding: 0.9rem 1.1rem; border-radius: 10px;
-            border: none; background: transparent; text-align: left; color: #333; font-weight: 600; font-size: 0.95rem;
-            margin-bottom: 0.6rem; transition: all 0.3s; cursor: pointer;
-        }
-        .sidebar-nav-btn:hover { background: rgba(215, 9, 139, 0.08); color: rgba(215, 9, 139, .85); }
-        .sidebar-nav-btn.active { background: rgba(215, 9, 139, .85); color: #fff; }
-        .sidebar-nav-btn i { margin-right: 0.8rem; font-size: 1.2rem; }
-        .sidebar-nav-btn .arrow { margin-left: auto; font-size: 0.9rem; transition: transform 0.3s ease; }
-
-        .content-card { background: #fff; border-radius: 13px; padding: 2.2rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-        .content-baslik {
-            font-size: 1.4rem; font-weight: 700; color: rgba(215, 9, 139, .85); margin-bottom: 1.2rem;
-            padding-bottom: 0.8rem; border-bottom: 2px solid rgba(215, 9, 139, 0.1);
-        }
-        .sub-section-title {
-            font-size: 1.05rem; font-weight: 700; color: #334155; margin: 1.4rem 0 0.8rem 0;
-            padding-left: 0.7rem; border-left: 3px solid rgba(215, 9, 139, .85);
-        }
-        .form-label { font-weight: 600; color: #333; font-size: 0.9rem; margin-bottom: 0.4rem; }
-        .form-label sup { color: #dc2626; }
-        .form-control, .form-select {
-            border-radius: 8px; border: 1px solid #cbd5e1; padding: 0.65rem 0.9rem; font-size: 0.93rem; margin-bottom: 0.3rem;
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: rgba(215, 9, 139, .85); box-shadow: 0 0 0 0.2rem rgba(215, 9, 139, 0.15);
-        }
-        .field-hint {
-            font-size: 0.78rem; color: #64748b; margin-top: 2px; margin-bottom: 0.8rem; display: block;
-        }
-        .field-error {
-            font-size: 0.78rem; color: #dc2626; margin-top: 2px; margin-bottom: 0.8rem; display: none; font-weight: 500;
-        }
-        .is-invalid-custom {
-            border-color: #dc2626 !important;
-        }
-        .is-valid-custom {
-            border-color: #16a34a !important;
-        }
-        .fin-info-btn {
-            background: none; border: none; color: rgba(215, 9, 139, .85); font-size: 1rem;
-            padding: 0 4px; cursor: pointer; vertical-align: middle;
-        }
-        .fin-info-box {
-            display: none; background: #fdf2f8; border: 1px solid rgba(215, 9, 139, 0.25);
-            border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.83rem; color: #334155; margin-bottom: 0.8rem;
-        }
-        .tehsil-block {
-            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-            padding: 1.1rem; margin-bottom: 1rem; position: relative;
-        }
-        .btn-add-tehsil {
-            background: rgba(215, 9, 139, 0.08); color: rgba(215, 9, 139, .95);
-            border: 1px dashed rgba(215, 9, 139, .6); border-radius: 8px;
-            padding: 0.55rem 1rem; font-size: 0.88rem; font-weight: 600; cursor: pointer;
-            transition: all 0.2s; margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 6px;
-        }
-        .btn-add-tehsil:hover { background: rgba(215, 9, 139, 0.15); }
-        .btn-remove-tehsil {
-            position: absolute; top: 10px; right: 10px; background: #fee2e2; color: #dc2626;
-            border: none; border-radius: 6px; width: 28px; height: 28px; font-size: 0.85rem; cursor: pointer;
-        }
-
-        .shift-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 0.4rem;
-            padding: 6px; border-radius: 8px; border: 1px solid transparent;
-        }
-        .shift-card {
-            border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.75rem 0.9rem;
-            display: flex; align-items: center; gap: 10px; cursor: pointer; background: #fff; transition: all 0.2s;
-        }
-        .shift-card:hover { border-color: rgba(215, 9, 139, .85); background: rgba(215, 9, 139, 0.03); }
-        .shift-card input[type="checkbox"] {
-            width: 18px; height: 18px; accent-color: rgba(215, 9, 139, .85); cursor: pointer;
-        }
-
-        .multi-select-box {
-            border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px;
-            max-height: 240px; overflow-y: auto; background-color: #fff; margin-bottom: 0.3rem;
-        }
-        .multi-select-box::-webkit-scrollbar { width: 6px; }
-        .multi-select-box::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-
-        .multi-check-item {
-            display: flex; align-items: center; padding: 6px 8px; border-radius: 6px;
-            transition: background 0.2s; cursor: pointer; margin-bottom: 2px;
-        }
-        .multi-check-item:hover { background-color: rgba(215, 9, 139, 0.05); }
-        .multi-check-item input[type="checkbox"] {
-            width: 17px; height: 17px; accent-color: rgba(215, 9, 139, .85); margin-right: 10px; cursor: pointer; flex-shrink: 0;
-        }
-        .multi-check-item label { font-size: 0.9rem; color: #333; cursor: pointer; margin-bottom: 0; width: 100%; }
-
-        .lang-row {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 6px 8px; border-radius: 6px; transition: background 0.2s; margin-bottom: 4px;
-        }
-        .lang-row:hover { background-color: rgba(215, 9, 139, 0.05); }
-        .lang-check-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-        .lang-check-wrap input[type="checkbox"] {
-            width: 17px; height: 17px; accent-color: rgba(215, 9, 139, .85); cursor: pointer;
-        }
-        .lang-check-wrap label { font-size: 0.9rem; color: #333; cursor: pointer; margin-bottom: 0; }
-        .lang-level-select {
-            width: 175px; padding: 0.35rem 0.6rem; font-size: 0.85rem; margin-bottom: 0;
-        }
-
-        .custom-lang-row {
-            display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
-        }
-        .custom-lang-name {
-            flex: 1; padding: 0.45rem 0.7rem; font-size: 0.88rem; margin-bottom: 0;
-        }
-        .custom-lang-level {
-            width: 165px; padding: 0.45rem 0.6rem; font-size: 0.85rem; margin-bottom: 0;
-        }
-        .btn-remove-custom-lang {
-            background: #fee2e2; color: #dc2626; border: none; border-radius: 6px;
-            width: 34px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
-        }
-        .btn-add-custom-lang {
-            background: rgba(215, 9, 139, 0.08); color: rgba(215, 9, 139, .95);
-            border: 1px dashed rgba(215, 9, 139, .6); border-radius: 8px;
-            padding: 0.4rem 0.85rem; font-size: 0.83rem; font-weight: 600; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px; margin-top: 4px;
-        }
-        .btn-add-custom-lang:hover { background: rgba(215, 9, 139, 0.15); }
-
-        .btn-submit {
-            background-color: rgba(215, 9, 139, .85); color: #fff; padding: 0.8rem 2rem; font-weight: 600;
-            border-radius: 8px; border: none; transition: background 0.3s; width: 100%; cursor: pointer;
-        }
-        .btn-submit:hover { background-color: rgba(185, 7, 119, 1); color: #fff; }
-        
-        .dost-merkezleri-container {
-            border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; max-height: 230px;
-            overflow-y: auto; background-color: #fff; margin-bottom: 0.5rem;
-        }
-        .dost-merkezleri-container::-webkit-scrollbar { width: 6px; }
-        .dost-merkezleri-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-
-        .dost-checkbox-item {
-            display: flex; align-items: center; padding: 8px 10px; border-radius: 6px; transition: background 0.2s; cursor: pointer; margin-bottom: 4px;
-        }
-        .dost-checkbox-item:hover { background-color: rgba(215, 9, 139, 0.05); }
-        .dost-checkbox-item input[type="checkbox"] {
-            width: 18px; height: 18px; accent-color: rgba(215, 9, 139, .85); margin-right: 10px; cursor: pointer;
-        }
-        .dost-checkbox-item label { font-size: 0.93rem; color: #333; cursor: pointer; margin-bottom: 0; width: 100%; }
-        .dost-checkbox-item.disabled-item { opacity: 0.55; cursor: not-allowed; }
-    </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gənc DOST - Qeydiyyat</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <div class="container">
-    <div class="breadcrumb-nav">
-        <nav style="font-size: .9rem;">
-            <i class="fas fa-home" style="color: #999;"></i> <a href="#">Əsas səhifə</a> &gt; 
-            <span>“Gənc DOST” Qeydiyyat</span>
-        </nav>
-    </div>
-
-    <div id="demoAlertBox" class="alert alert-danger d-none" role="alert">
-        <i class="fas fa-exclamation-circle me-2"></i><span id="demoAlertText">Ulduz (*) ilə işarələnmiş məcburi xanalar tam və ya düzgün doldurulmayıb. Zəhmət olmasa qırmızı işarələnmiş xanaları tamamlayın.</span>
-    </div>
-
-    <div class="row g-4">
-        <div class="col-lg-4">
-            <div class="qeydiyyat-sidebar">
-                <div class="qeydiyyat-icon"><i class="bi bi-person-plus-fill"></i></div>
-                <h2 class="qeydiyyat-baslik">Gənc DOST Qeydiyyat</h2>
-                <p class="qeydiyyat-text">
-                    Zəhmət olmasa tələb olunan xanaları tam və düzgün şəkildə doldurun. Bütün məlumatların Azərbaycan dilində yazılması vacibdir.
+<!-- Breadcrumb -->
+<div class="breadcrumb-nav">
+<i class="bi bi-house-fill"></i>
+<a href="#">Əsas səhifə</a>
+<span class="breadcrumb-separator">&gt;</span>
+<span class="breadcrumb-current">“Gənc DOST” Qeydiyyat</span>
+</div>
+<!-- Main layout -->
+<div class="row g-4">
+<!-- Sidebar -->
+<div class="col-lg-4">
+<aside class="qeydiyyat-sidebar">
+<div class="qeydiyyat-icon">
+<i class="bi bi-person-plus-fill"></i>
+</div>
+<h2 class="qeydiyyat-baslik">
+                    Gənc DOST Qeydiyyat
+                </h2>
+<p class="qeydiyyat-text">
+                    Zəhmət olmasa tələb olunan xanaları tam və düzgün
+                    şəkildə doldurun. Bütün məlumatların Azərbaycan
+                    dilində yazılması vacibdir.
                 </p>
-
-                <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
-                    <button class="sidebar-nav-btn active" id="pills-sexsi-tab" data-bs-toggle="pill" data-bs-target="#pills-sexsi" type="button" role="tab">
-                        <i class="bi bi-person-badge"></i> 1. Şəxsi məlumatlar
+<div class="nav flex-column nav-pills" role="tablist">
+<button class="sidebar-nav-btn active" data-bs-target="#pills-sexsi" data-bs-toggle="pill" type="button">
+<i class="bi bi-person-badge"></i>
+                        1. Şəxsi məlumatlar
                         <i class="bi bi-chevron-right arrow"></i>
-                    </button>    
-                    <button class="sidebar-nav-btn" id="pills-tehsil-tab" data-bs-toggle="pill" data-bs-target="#pills-tehsil" type="button" role="tab">
-                        <i class="bi bi-journal-bookmark"></i> 2. Təhsil, Bacarıq və Vaxt
+</button>
+<button class="sidebar-nav-btn" data-bs-target="#pills-tehsil" data-bs-toggle="pill" type="button">
+<i class="bi bi-journal-bookmark"></i>
+                        2. Təhsil, Bacarıq və Vaxt
                         <i class="bi bi-chevron-right arrow"></i>
-                    </button>
-                    <button class="sidebar-nav-btn" id="pills-fayl-tab" data-bs-toggle="pill" data-bs-target="#pills-fayl" type="button" role="tab">
-                        <i class="bi bi-file-earmark-arrow-up"></i> 3. Sənədlər və Təsdiq
+</button>
+<button class="sidebar-nav-btn" data-bs-target="#pills-fayl" data-bs-toggle="pill" type="button">
+<i class="bi bi-file-earmark-arrow-up"></i>
+                        3. Sənədlər və Təsdiq
                         <i class="bi bi-chevron-right arrow"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-8">
-            <form id="qeydiyyatform" novalidate>
-                <div class="tab-content" id="v-pills-tabContent">
-                    
-                    <!-- BÖLMƏ 1: ŞƏXSİ MƏLUMATLAR -->
-                    <div class="tab-pane fade show active" id="pills-sexsi" role="tabpanel">
-                        <div class="content-card">
-                            <h3 class="content-baslik">Şəxsi məlumatlar</h3>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="ad" class="form-label">Soyadı, adı, atasının adı (S.A.A.) <sup>*</sup></label>
-                                    <input type="text" class="form-control" id="ad" placeholder="Məs: Əliyev Vəli Həsən oğlu" maxlength="100" required>
-                                    <span class="field-hint">Yalnız hərflərdən ibarət tam S.A.A. daxil edilməlidir.</span>
-                                    <div id="adError" class="field-error">Zəhmət olmasa S.A.A. məlumatını rəqəm və xüsusi simvol istifadə etmədən ən azı 3 söz şəklində daxil edin.</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="fin" class="form-label">
+</button>
+</div>
+</aside>
+</div>
+<!-- Form content -->
+<div class="col-lg-8">
+<form id="qeydiyyatform" novalidate="">
+<div class="tab-content">
+<!-- STEP 1 -->
+<div class="tab-pane fade show active" id="pills-sexsi">
+<div class="content-card">
+<h3 class="content-baslik">
+                                Şəxsi məlumatlar
+                            </h3>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Soyadı, adı, atasının adı (S.A.A.)
+                                        <sup>*</sup>
+</label>
+<input class="form-control" placeholder="Məs: Əliyev Vəli Həsən oğlu" type="text"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
                                         FİN kod <sup>*</sup>
-                                        <button type="button" class="fin-info-btn" id="finInfoToggle" title="FİN kod haqqında məlumat">
-                                            <i class="fas fa-info-circle"></i>
-                                        </button>
+</label>
+<input class="form-control" placeholder="Məs: 5AB12CD" type="text"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Doğum tarixi <sup>*</sup>
+</label>
+<input class="form-control" placeholder="dd/mm/yyyy" type="text"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Cinsiniz <sup>*</sup>
+</label>
+<select class="form-select" id="gender_id"><option value="">-Seçim edin-</option></select>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Şəxsi mobil telefon <sup>*</sup>
+</label>
+<input class="form-control" placeholder="050xxxxxxx" type="text"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        E-poçt ünvanı <sup>*</sup>
+</label>
+<input class="form-control" placeholder="example@mail.com" type="email"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Ailə üzvünün mobil nömrəsi <sup>*</sup>
+</label>
+<input class="form-control" placeholder="050xxxxxxx" type="text"/>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Qohumluq dərəcəsi <sup>*</sup>
+</label>
+<select class="form-select" id="relationship_code"><option value="">-Seçim edin-</option></select>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Şəhər <sup>*</sup>
+</label>
+<select class="form-select" id="city_id"><option value="">-Seçim edin-</option></select>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">
+                                        Rayon / İnzibati ərazi
                                     </label>
-                                    <input type="text" class="form-control text-uppercase" id="fin" minlength="7" maxlength="7" placeholder="Məs: 5AB12CD" required>
-                                    <span class="field-hint">Şəxsiyyət vəsiqəsindəki 7 simvollu unikal kod.</span>
-                                    <div id="finError" class="field-error">FİN kod 7 simvoldan ibarət olmalı və təkrar olmamalıdır.</div>
-                                    <div id="finInfoBox" class="fin-info-box">
-                                        <strong>FİN kod nədir?</strong> Yeni tipli şəxsiyyət vəsiqələrində fotoşəklin olduğu üz tərəfinin sağ aşağı küncündə yerləşən 7 simvollu unikal identifikasiya kodudur.
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="dogumtarixi" class="form-label">Doğum tarixi <sup>*</sup></label>
-                                    <input type="text" class="form-control" id="dogumtarixi" placeholder="dd/mm/yyyy" maxlength="10" required>
-                                    <span class="field-hint">Yaş həddi 16-29 yaş arasıdır.</span>
-                                    <div id="dogumError" class="field-error">Doğum tarixi düzgün formatda olmalı və namizədin yaşı 16-29 yaş aralığında olmalıdır.</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="cins" class="form-label">Cinsiniz <sup>*</sup></label>
-                                    <select class="form-select" id="cins" required>
-                                        <option value="">-Seçim edin-</option>
-                                        <option value="1">Kişi</option>
-                                        <option value="2">Qadın</option>
-                                    </select>
-                                    <div id="cinsError" class="field-error">Zəhmət olmasa cinsinizi seçin.</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="telefon" class="form-label">Şəxsi mobil telefon <sup>*</sup></label>
-                                    <input type="text" class="form-control" id="telefon" minlength="10" maxlength="10" placeholder="050xxxxxxx" required>
-                                    <span class="field-hint">Etibarlı operator kodu ilə (010, 050, 051, 055, 060, 070, 077, 099).</span>
-                                    <div id="telefonError" class="field-error">Etibarlı operator kodu (010, 050, 051, 055, 060, 070, 077, 099) ilə başlayan 10 rəqəmli nömrə daxil edin.</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="email" class="form-label">E-poçt ünvanı <sup>*</sup></label>
-                                    <input type="email" class="form-control" id="email" placeholder="example@mail.com" maxlength="100" required>
-                                    <div id="emailError" class="field-error">Etibarlı e-poçt ünvanı daxil edin.</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="aile_telefon" class="form-label">Ailə üzvünün mobil nömrəsi <sup>*</sup></label>
-                                    <input type="text" class="form-control" id="aile_telefon" minlength="10" maxlength="10" placeholder="050xxxxxxx" required>
-                                    <div id="aile_telefonError" class="field-error">Etibarlı operator kodlu 10 rəqəmli nömrə daxil edin (şəxsi nömrə ilə eyni ola bilməz).</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="qohumluq" class="form-label">Qohumluq dərəcəsi <sup>*</sup></label>
-                                    <select class="form-select" id="qohumluq" required>
-                                        <option value="">-Seçim edin-</option>
-                                        <option value="Ata">Ata</option>
-                                        <option value="Ana">Ana</option>
-                                        <option value="Qardaş">Qardaş</option>
-                                        <option value="Bacı">Bacı</option>
-                                        <option value="Həyat yoldaşı">Həyat yoldaşı</option>
-                                        <option value="Digər">Digər</option>
-                                    </select>
-                                    <div id="qohumluqError" class="field-error">Qohumluq dərəcəsini seçin.</div>
-                                </div>
-
-                                <div class="col-md-12" id="qohumluqDigerWrap" style="display: none;">
-                                    <label for="qohumluq_diger" class="form-label">Qohumluq dərəcəsini qeyd edin <sup>*</sup></label>
-                                    <input type="text" class="form-control" id="qohumluq_diger" placeholder="Məs: Əmi, Dayı, Xala, Baba və s." maxlength="60">
-                                    <div id="qohumluqDigerError" class="field-error">Qohumluq dərəcəsi mütləq qeyd olunmalıdır.</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="seher" class="form-label">Şəhər <sup>*</sup></label>
-                                    <select class="form-select" id="seher" required>
-                                        <option value="">-Seçim edin-</option>
-                                        <option value="9">Bakı şəhəri</option>
-                                        <option value="10">Gəncə şəhəri</option>
-                                        <option value="11">Sumqayıt şəhəri</option>
-                                        <option value="12">Lənkəran şəhəri</option>
-                                        <option value="13">Mingəçevir şəhəri</option>
-                                        <option value="14">Naftalan şəhəri</option>
-                                        <option value="15">Naxçıvan Muxtar Respublikası</option>
-                                        <option value="16">Şirvan şəhəri</option>
-                                        <option value="17">Xankəndi şəhəri</option>
-                                        <option value="18">Abşeron rayonu</option>
-                                        <option value="19">Ağcabədi rayonu</option>
-                                        <option value="20">Ağdam rayonu</option>
-                                        <option value="21">Ağdaş rayonu</option>
-                                        <option value="22">Ağstafa rayonu</option>
-                                        <option value="23">Ağsu rayonu</option>
-                                        <option value="24">Astara rayonu</option>
-                                        <option value="25">Babək rayonu</option>
-                                        <option value="26">Balakən rayonu</option>
-                                        <option value="27">Bərdə rayonu</option>
-                                        <option value="28">Beyləqan rayonu</option>
-                                        <option value="29">Biləsuvar rayonu</option>
-                                        <option value="30">Cəbrayıl rayonu</option>
-                                        <option value="31">Cəlilabad rayonu</option>
-                                        <option value="32">Daşkəsən rayonu</option>
-                                        <option value="33">Füzuli rayonu</option>
-                                        <option value="34">Gədəbəy rayonu</option>
-                                        <option value="35">Goranboy rayonu</option>
-                                        <option value="36">Göyçay rayonu</option>
-                                        <option value="37">Göygöl rayonu</option>
-                                        <option value="38">Hacıqabul rayonu</option>
-                                        <option value="39">Xaçmaz rayonu</option>
-                                        <option value="40">Xızı rayonu</option>
-                                        <option value="41">Xocalı rayonu</option>
-                                        <option value="42">Xocavənd rayonu</option>
-                                        <option value="43">İmişli rayonu</option>
-                                        <option value="44">İsmayıllı rayonu</option>
-                                        <option value="45">Kəlbəcər rayonu</option>
-                                        <option value="46">Kürdəmir rayonu</option>
-                                        <option value="47">Qax rayonu</option>
-                                        <option value="48">Qazax rayonu</option>
-                                        <option value="49">Qəbələ rayonu</option>
-                                        <option value="50">Qobustan rayonu</option>
-                                        <option value="51">Quba rayonu</option>
-                                        <option value="52">Qusar rayonu</option>
-                                        <option value="53">Laçın rayonu</option>
-                                        <option value="54">Lerik rayonu</option>
-                                        <option value="55">Masallı rayonu</option>
-                                        <option value="56">Neftçala rayonu</option>
-                                        <option value="57">Oğuz rayonu</option>
-                                        <option value="58">Saatlı rayonu</option>
-                                        <option value="59">Sabirabad rayonu</option>
-                                        <option value="60">Salyan rayonu</option>
-                                        <option value="61">Samux rayonu</option>
-                                        <option value="62">Siyəzən rayonu</option>
-                                        <option value="63">Şuşa rayonu</option>
-                                        <option value="64">Şamaxı rayonu</option>
-                                        <option value="65">Şəki rayonu</option>
-                                        <option value="66">Şəmkir rayonu</option>
-                                        <option value="67">Tərtər rayonu</option>
-                                        <option value="68">Tovuz rayonu</option>
-                                        <option value="69">Ucar rayonu</option>
-                                        <option value="70">Yardımlı rayonu</option>
-                                        <option value="71">Yevlax rayonu</option>
-                                        <option value="72">Zəngilan rayonu</option>
-                                        <option value="73">Zaqatala rayonu</option>
-                                        <option value="74">Zərdab rayonu</option>
-                                    </select>
-                                    <div id="seherError" class="field-error">Şəhər seçilməlidir.</div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="rayon" class="form-label">Rayon / İnzibati ərazi</label>
-                                    <select class="form-select" id="rayon" disabled>
-                                        <option value="">-Seçim edin-</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <label for="unvan" class="form-label">Qeydiyyat ünvanı <sup>*</sup></label>
-                                    <input type="text" class="form-control" id="unvan" placeholder="Şəxsiyyət vəsiqəsindəki qeydiyyat ünvanınızı daxil edin" maxlength="200" required>
-                                    <div id="unvanError" class="field-error">Qeydiyyat ünvanı boş ola bilməz.</div>
-                                </div>
-                            </div>
-
-                            <div class="text-end mt-3">
-                                <button type="button" class="btn px-4 py-2 text-white" style="background: rgba(215, 9, 139, .85); border-radius: 8px;" onclick="document.getElementById('pills-tehsil-tab').click();">
-                                    Növbəti bölmə <i class="fas fa-arrow-right ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BÖLMƏ 2: TƏHSİL, BACARIQLAR VƏ VAXT -->
-                    <div class="tab-pane fade" id="pills-tehsil" role="tabpanel">
-                        <div class="content-card">
-                            <h3 class="content-baslik">Təhsil məlumatları</h3>
-                            
-                            <div id="tehsilContainer">
-                                <div class="tehsil-block">
-                                    <div class="row">
-                                        <div class="col-md-4">
-                                            <label class="form-label">Təhsil pilləsi <sup>*</sup></label>
-                                            <select class="form-select tehsil-pille-select" required>
-                                                <option value="">-Seçim edin-</option>
-                                                <option value="Ümumi təhsil">Ümumi təhsil</option>
-                                                <option value="Peşə təhsili">Peşə təhsili</option>
-                                                <option value="Orta ixtisas təhsili">Orta ixtisas təhsili</option>
-                                                <option value="Ali təhsil">Ali təhsil</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label class="form-label">Təhsil səviyyəsi <sup>*</sup></label>
-                                            <select class="form-select tehsil-seviyye-select" required>
-                                                <option value="">-Əvvəlcə pillə seçin-</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label class="form-label">Təhsil forması <sup>*</sup></label>
-                                            <select class="form-select tehsil-forma-select" required>
-                                                <option value="">-Seçim edin-</option>
-                                                <option value="Əyani">Əyani</option>
-                                                <option value="Qiyabi">Qiyabi</option>
-                                                <option value="Distant">Distant (Qiyabi/Onlayn)</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4 mt-2">
-                                            <label class="form-label">Status <sup>*</sup></label>
-                                            <select class="form-select tehsil-status-select" required>
-                                                <option value="">-Seçim edin-</option>
-                                                <option value="Tələbə">Tələbə (Təhsil alır)</option>
-                                                <option value="Məzun">Məzun (Bitirib)</option>
-                                                <option value="Akademik məzuniyyət">Akademik məzuniyyətdə</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-8 mt-2">
-                                            <label class="form-label">İxtisas <sup>*</sup></label>
-                                            <input type="text" class="form-control tehsil-ixtisas-input" placeholder="Məs: Kompüter mühəndisliyi / Maliyyə / Hüquqşünaslıq" required>
-                                        </div>
-                                        <div class="col-md-12 mt-2">
-                                            <label class="form-label">Təhsil müəssisəsi <sup>*</sup></label>
-                                            <select class="form-select tehsil-muessise-select" required>
-                                                <option value="">-Əvvəlcə təhsil pilləsini seçin-</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-12 diger-muessise-wrap mt-2" style="display: none;">
-                                            <label class="form-label">Müəssisənin (Universitet / Kollec / Məktəb) dəqiq adı <sup>*</sup></label>
-                                            <input type="text" class="form-control diger-muessise-input" placeholder="Məs: Xarici universitet və ya xüsusi lisey adı">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <button type="button" class="btn-add-tehsil" id="addTehsilBtn">
-                                <i class="fas fa-plus-circle"></i> Növbəti təhsil pilləsi əlavə et (Məs: Magistratura)
+<select class="form-select" disabled="" id="district_id"><option value="">-Əvvəlcə şəhər seçin-</option></select>
+</div>
+<div class="col-12 mb-3">
+<label class="form-label">
+                                        Qeydiyyat ünvanı <sup>*</sup>
+</label>
+<input class="form-control" placeholder="Qeydiyyat ünvanınızı daxil edin" type="text"/>
+</div>
+</div>
+<div class="text-end mt-3">
+<button class="btn-main" onclick="showStep('pills-tehsil')" type="button">
+                                    Növbəti bölmə
+                                    <i class="bi bi-arrow-right ms-1"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 2 -->
+<div class="tab-pane fade" id="pills-tehsil">
+<div class="content-card">
+<h3 class="content-baslik">
+                                Təhsil məlumatları
+                            </h3>
+<div class="row">
+<div class="col-md-4 mb-3">
+<label class="form-label">
+                                        Təhsil pilləsi <sup>*</sup>
+</label>
+<select class="form-select" id="education_pillar">
+<option value="">-Seçim edin-</option>
+<option value="general">Ümumi təhsil</option>
+<option value="vocational">Peşə təhsili</option>
+<option value="college">Orta ixtisas təhsili</option>
+<option value="higher">Ali təhsil</option>
+</select>
+</div>
+<div class="col-md-4 mb-3">
+<label class="form-label">
+                                        Təhsil səviyyəsi <sup>*</sup>
+</label>
+<select class="form-select" id="education_level"><option value="">-Əvvəlcə pillə seçin-</option></select>
+</div>
+<div class="col-md-4 mb-3">
+<label class="form-label">
+                                        Təhsil forması <sup>*</sup>
+</label>
+<select class="form-select" id="education_type"><option value="">-Seçim edin-</option></select>
+</div>
+<div class="col-md-4 mb-3">
+<label class="form-label">Status <sup>*</sup></label>
+<select class="form-select" id="education_status"><option value="">-Seçim edin-</option></select>
+</div>
+<div class="col-md-8 mb-3">
+<label class="form-label">İxtisas <sup>*</sup></label>
+<input class="form-control" id="specialty_other" placeholder="İxtisasınızı qeyd edin" type="text"/>
+</div>
+<div class="col-12 mb-3">
+<label class="form-label">
+                                        Təhsil müəssisəsi <sup>*</sup>
+</label>
+<input class="form-control" id="institution_other" maxlength="150" placeholder="Təhsil müəssisəsinin adını daxil edin" type="text"/>
+</div>
+</div>
+<button class="btn-add" type="button">
+<i class="bi bi-plus-circle"></i>
+                                Növbəti təhsil pilləsi əlavə et
                             </button>
-
-                            <h4 class="sub-section-title">Dil və Kompüter bilikləri</h4>
-                            <div class="row">
-                                <div class="col-md-6 mb-2">
-                                    <label class="form-label">Xarici dillər və bilik səviyyəsi <sup>*</sup></label>
-                                    <div class="multi-select-box" id="dilContainer">
-                                        <div class="lang-row">
-                                            <div class="lang-check-wrap">
-                                                <input type="checkbox" class="dil-checkbox" id="dil_en" value="İngilis dili">
-                                                <label for="dil_en">İngilis dili</label>
-                                            </div>
-                                            <select class="form-select lang-level-select" id="level_en" disabled>
-                                                <option value="">-Səviyyə-</option>
-                                                <option value="Başlanğıc (A1-A2)">Başlanğıc (A1-A2)</option>
-                                                <option value="Sərbəst (B1-B2)">Sərbəst (B1-B2)</option>
-                                                <option value="Peşəkar (C1-C2)">Peşəkar (C1-C2)</option>
-                                            </select>
-                                        </div>
-                                        <div class="lang-row">
-                                            <div class="lang-check-wrap">
-                                                <input type="checkbox" class="dil-checkbox" id="dil_ru" value="Rus dili">
-                                                <label for="dil_ru">Rus dili</label>
-                                            </div>
-                                            <select class="form-select lang-level-select" id="level_ru" disabled>
-                                                <option value="">-Səviyyə-</option>
-                                                <option value="Başlanğıc">Başlanğıc</option>
-                                                <option value="Orta">Orta</option>
-                                                <option value="Sərbəst">Sərbəst</option>
-                                            </select>
-                                        </div>
-                                        <div class="lang-row">
-                                            <div class="lang-check-wrap">
-                                                <input type="checkbox" class="dil-checkbox" id="dil_de" value="Alman dili">
-                                                <label for="dil_de">Alman dili</label>
-                                            </div>
-                                            <select class="form-select lang-level-select" id="level_de" disabled>
-                                                <option value="">-Səviyyə-</option>
-                                                <option value="Başlanğıc (A1-A2)">Başlanğıc (A1-A2)</option>
-                                                <option value="Sərbəst (B1-B2)">Sərbəst (B1-B2)</option>
-                                                <option value="Peşəkar (C1-C2)">Peşəkar (C1-C2)</option>
-                                            </select>
-                                        </div>
-                                        <div class="lang-row">
-                                            <div class="lang-check-wrap">
-                                                <input type="checkbox" class="dil-checkbox" id="dil_fr" value="Fransız dili">
-                                                <label for="dil_fr">Fransız dili</label>
-                                            </div>
-                                            <select class="form-select lang-level-select" id="level_fr" disabled>
-                                                <option value="">-Səviyyə-</option>
-                                                <option value="Başlanğıc (A1-A2)">Başlanğıc (A1-A2)</option>
-                                                <option value="Sərbəst (B1-B2)">Sərbəst (B1-B2)</option>
-                                                <option value="Peşəkar (C1-C2)">Peşəkar (C1-C2)</option>
-                                            </select>
-                                        </div>
-                                        <div class="lang-row">
-                                            <div class="lang-check-wrap">
-                                                <input type="checkbox" class="dil-checkbox" id="dil_es" value="İspan dili">
-                                                <label for="dil_es">İspan dili</label>
-                                            </div>
-                                            <select class="form-select lang-level-select" id="level_es" disabled>
-                                                <option value="">-Səviyyə-</option>
-                                                <option value="Başlanğıc (A1-A2)">Başlanğıc (A1-A2)</option>
-                                                <option value="Sərbəst (B1-B2)">Sərbəst (B1-B2)</option>
-                                                <option value="Peşəkar (C1-C2)">Peşəkar (C1-C2)</option>
-                                            </select>
-                                        </div>
-                                        <div class="lang-row">
-                                            <div class="lang-check-wrap">
-                                                <input type="checkbox" class="dil-checkbox" id="dil_diger_cb" value="Digər dil">
-                                                <label for="dil_diger_cb">Digər dil</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="dilError" class="field-error">Ən azı bir xarici dil seçilməli və seçilmiş dillərin bilik səviyyəsi göstərilməlidir.</div>
-                                    
-                                    <div id="dilDigerWrap" class="mt-2" style="display: none;">
-                                        <label class="form-label">Digər xarici dillər və bilik səviyyəsi <sup>*</sup></label>
-                                        <div id="customLangList"></div>
-                                        <button type="button" class="btn-add-custom-lang" id="addCustomLangBtn">
-                                            <i class="fas fa-plus"></i> Əlavə dil artır
-                                        </button>
-                                        <div id="dilDigerError" class="field-error">Əlavə edilmiş hər bir dilin adı və bilik səviyyəsi qeyd olunmalıdır.</div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6 mb-2">
-                                    <label class="form-label">Kompüter bacarıqları <sup>*</sup></label>
-                                    <div class="multi-select-box" id="komputerContainer">
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="komputer-checkbox" id="komp1" value="MS Office Paketləri (Word, Excel, PowerPoint, Outlook)">
-                                            <label for="komp1">MS Office Paketləri (Tam)</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="komputer-checkbox" id="komp2" value="Məlumat bazaları və Data analitika">
-                                            <label for="komp2">Məlumat bazaları və Data analitika</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="komputer-checkbox" id="komp3" value="Proqramlaşdırma dilləri">
-                                            <label for="komp3">Proqramlaşdırma dilləri</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="komputer-checkbox" id="komp4" value="Qrafik dizayn alətləri">
-                                            <label for="komp4">Qrafik dizayn alətləri</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="komputer-checkbox" id="komp5" value="İdarəetmə sistemləri (ERP, CRM)">
-                                            <label for="komp5">İdarəetmə sistemləri (ERP, CRM)</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="komputer-checkbox" id="komp_diger_cb" value="Digər">
-                                            <label for="komp_diger_cb">Digər</label>
-                                        </div>
-                                    </div>
-                                    <div id="komputerError" class="field-error">Ən azı bir kompüter bacarığı seçilməlidir.</div>
-                                    <div id="komputerDigerWrap" class="mt-2" style="display: none;">
-                                        <label for="komputer_diger_text" class="form-label">Digər kompüter bacarığını qeyd edin <sup>*</sup></label>
-                                        <input type="text" class="form-control" id="komputer_diger_text" placeholder="Məs: AutoCAD, 1C, Video montaj və s." maxlength="80">
-                                        <div id="komputerDigerError" class="field-error">Digər kompüter bacarığı mütləq qeyd olunmalıdır.</div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12 mt-1">
-                                    <label for="is-tecrubesi_d" class="form-label">İş və ya könüllülük təcrübəsi</label>
-                                    <input type="text" class="form-control" id="is-tecrubesi_d" placeholder="Əvvəlki fəaliyyətləriniz barədə qısa məlumat" maxlength="150">
-                                </div>
-                            </div>
-
-                            <h4 class="sub-section-title">Hobbilər və maraq dairəsi</h4>
-                            <div class="row">
-                                <div class="col-md-6 mb-2">
-                                    <label class="form-label">Hobbilər <sup>*</sup></label>
-                                    <div class="multi-select-box" id="hobbiContainer">
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="hobbi-checkbox" id="hob1" value="Kitab oxumaq, intellektual oyunlar">
-                                            <label for="hob1">Kitab oxumaq, intellektual oyunlar</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="hobbi-checkbox" id="hob2" value="İdman, atletika və sağlam həyat">
-                                            <label for="hob2">İdman, atletika və sağlam həyat</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="hobbi-checkbox" id="hob3" value="Musiqi, rəsm və teatr">
-                                            <label for="hob3">Musiqi, rəsm və teatr</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="hobbi-checkbox" id="hob4" value="İnnovasiya, İT və startap layihələri">
-                                            <label for="hob4">İnnovasiya, İT və startap layihələri</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="hobbi-checkbox" id="hob5" value="Sosial layihələr və xeyriyyəçilik">
-                                            <label for="hob5">Sosial layihələr və xeyriyyəçilik</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="hobbi-checkbox" id="hob6" value="Səyahət və təbiət">
-                                            <label for="hob6">Səyahət və təbiət</label>
-                                        </div>
-                                        <div class="multi-check-item">
-                                            <input type="checkbox" class="hobbi-checkbox" id="hob_diger_cb" value="Digər">
-                                            <label for="hob_diger_cb">Digər</label>
-                                        </div>
-                                    </div>
-                                    <div id="hobbiError" class="field-error">Ən azı bir hobbi seçilməlidir.</div>
-                                    <div id="hobbiDigerWrap" class="mt-2" style="display: none;">
-                                        <label for="hobbi_diger_text" class="form-label">Digər hobbini qeyd edin <sup>*</sup></label>
-                                        <input type="text" class="form-control" id="hobbi_diger_text" placeholder="Məs: Fotoqrafiya, Şahmat, Bloqçuluq və s." maxlength="80">
-                                        <div id="hobbiDigerError" class="field-error">Digər hobbi mütləq qeyd olunmalıdır.</div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="xususi-istedad_d" class="form-label">Xüsusi istedadlar</label>
-                                    <input type="text" class="form-control" id="xususi-istedad_d" placeholder="Məs: Natiqlik, liderlik, komanda işi, musiqi alətində ifa" maxlength="100">
-                                </div>
-                            </div>
-
-                            <h4 class="sub-section-title">Könüllülük fəaliyyəti üzrə seçimlər</h4>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label class="form-label">Könüllülük üçün uyğun vaxt növbələri <sup>*</sup></label>
-                                    <div class="shift-grid" id="shiftGridContainer">
-                                        <label class="shift-card">
-                                            <input type="checkbox" name="uygun_vaxt[]" value="1">
-                                            <span><strong>I növbə:</strong> 09:00–12:00</span>
-                                        </label>
-                                        <label class="shift-card">
-                                            <input type="checkbox" name="uygun_vaxt[]" value="2">
-                                            <span><strong>II növbə:</strong> 12:00–15:00</span>
-                                        </label>
-                                        <label class="shift-card">
-                                            <input type="checkbox" name="uygun_vaxt[]" value="3">
-                                            <span><strong>III növbə:</strong> 15:00–18:00</span>
-                                        </label>
-                                    </div>
-                                    <div id="vaxtError" class="field-error">Ən azı bir uyğun vaxt növbəsi seçilməlidir.</div>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <label class="form-label">Fəaliyyət göstərmək istədiyiniz DOST Mərkəzləri (Maksimum 2) <sup>*</sup></label>
-                                    <div class="dost-merkezleri-container" id="merkezContainer">
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m1">
-                                            <label for="m1">1 saylı Bakı DOST Mərkəzi</label>
-                                        </div>
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m2">
-                                            <label for="m2">2 saylı Bakı DOST Mərkəzi</label>
-                                        </div>
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m3">
-                                            <label for="m3">3 saylı Bakı DOST Mərkəzi</label>
-                                        </div>
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m4">
-                                            <label for="m4">4 saylı Bakı DOST Mərkəzi</label>
-                                        </div>
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m5">
-                                            <label for="m5">5 saylı Bakı DOST Mərkəzi</label>
-                                        </div>
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m6">
-                                            <label for="m6">Abşeron DOST Mərkəzi</label>
-                                        </div>
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m7">
-                                            <label for="m7">Qarabağ Regional DOST Mərkəzi</label>
-                                        </div>
-                                        <div class="dost-checkbox-item">
-                                            <input type="checkbox" class="dost-merkez-checkbox" id="m8">
-                                            <label for="m8">Naxçıvan Regional DOST Mərkəzi</label>
-                                        </div>
-                                    </div>
-                                    <span id="merkezLimitHint" class="field-hint">Seçilmiş mərkəz sayı: 0/2</span>
-                                    <div id="merkezError" class="field-error">Ən azı 1 DOST Mərkəzi seçilməlidir.</div>
-                                </div>
-                            </div>
-
-                            <div class="d-flex justify-content-between mt-3">
-                                <button type="button" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 8px;" onclick="document.getElementById('pills-sexsi-tab').click();">
-                                    <i class="fas fa-arrow-left me-1"></i> Geri
+<h4 class="sub-section-title">
+                                Dil və Kompüter bilikləri
+                            </h4>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Xarici dillər və bilik səviyyəsi <sup>*</sup></label>
+<div class="multi-select-box" id="languages_container"></div><div class="form-text">Ən azı bir seçim edin. Hər seçilmiş dil üçün səviyyə göstərin.</div>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label">Kompüter bacarıqları <sup>*</sup></label>
+<div class="multi-select-box" id="skills_container"></div>
+</div>
+<div class="col-12 mb-3">
+<label class="form-label" for="work_experience">İş və ya könüllülük təcrübəsi</label>
+<textarea class="form-control" id="work_experience" maxlength="500" rows="4" placeholder="İş və ya könüllülük təcrübəniz barədə qısa məlumat"></textarea>
+<div class="form-text text-end"><span id="work_experience_count">0</span>/500</div>
+</div>
+</div>
+<h4 class="sub-section-title">
+                                Hobbilər və maraq dairəsi
+                            </h4>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">Hobbilər <sup>*</sup></label>
+<div class="multi-select-box" id="hobbies_container"></div>
+</div>
+<div class="col-md-6 mb-3">
+<label class="form-label" for="special_talents">Xüsusi istedadlar</label>
+<textarea class="form-control" id="special_talents" maxlength="200" rows="4" placeholder="Xüsusi istedadlarınızı qeyd edin"></textarea>
+<div class="form-text text-end"><span id="special_talents_count">0</span>/200</div>
+</div>
+</div>
+<h4 class="sub-section-title">
+                                Könüllülük fəaliyyəti üzrə seçimlər
+                            </h4>
+<label class="form-label">
+                                Uyğun vaxt növbələri <sup>*</sup>
+</label>
+<div class="shift-grid mb-3" id="shifts_container">
+<label class="shift-card">
+<input type="checkbox"/>
+<span><strong>I növbə:</strong> 09:00–12:00</span>
+</label>
+<label class="shift-card">
+<input type="checkbox"/>
+<span><strong>II növbə:</strong> 12:00–15:00</span>
+</label>
+<label class="shift-card">
+<input type="checkbox"/>
+<span><strong>III növbə:</strong> 15:00–18:00</span>
+</label>
+</div>
+<label class="form-label">
+                                Fəaliyyət göstərmək istədiyiniz DOST Mərkəzləri
+                                (Maksimum 2) <sup>*</sup>
+</label>
+<div class="dost-merkezleri-container" id="centers_container">
+<label class="multi-check-item">
+<input type="checkbox"/> 1 saylı Bakı DOST Mərkəzi
+                                </label>
+<label class="multi-check-item">
+<input type="checkbox"/> 2 saylı Bakı DOST Mərkəzi
+                                </label>
+<label class="multi-check-item">
+<input type="checkbox"/> 3 saylı Bakı DOST Mərkəzi
+                                </label>
+<label class="multi-check-item">
+<input type="checkbox"/> 4 saylı Bakı DOST Mərkəzi
+                                </label>
+<label class="multi-check-item">
+<input type="checkbox"/> 5 saylı Bakı DOST Mərkəzi
+                                </label>
+<label class="multi-check-item">
+<input type="checkbox"/> Abşeron DOST Mərkəzi
+                                </label>
+<label class="multi-check-item">
+<input type="checkbox"/> Qarabağ Regional DOST Mərkəzi
+                                </label>
+<label class="multi-check-item">
+<input type="checkbox"/> Naxçıvan Regional DOST Mərkəzi
+                                </label>
+</div>
+<div class="d-flex justify-content-between mt-4">
+<button class="btn-back" onclick="showStep('pills-sexsi')" type="button">
+<i class="bi bi-arrow-left"></i> Geri
                                 </button>
-                                <button type="button" class="btn px-4 py-2 text-white" style="background: rgba(215, 9, 139, .85); border-radius: 8px;" onclick="document.getElementById('pills-fayl-tab').click();">
-                                    Növbəti bölmə <i class="fas fa-arrow-right ms-1"></i>
+<button class="btn-main" onclick="showStep('pills-fayl')" type="button">
+                                    Növbəti bölmə
+                                    <i class="bi bi-arrow-right ms-1"></i>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 3 -->
+<div class="tab-pane fade" id="pills-fayl">
+<div class="content-card">
+<h3 class="content-baslik">
+                                Sənədlər və Təsdiq
+                            </h3>
+<div class="mb-4">
+<label class="form-label">
+<i class="bi bi-person-bounding-box"></i>
+                                    Rəsmi profil şəkli (JPG/PNG - max 2MB)
+                                    <sup>*</sup>
+</label>
+<input accept=".jpg,.jpeg,.png" class="form-control" id="profile_photo" type="file"/>
+</div>
+<div class="mb-4">
+<label class="form-label">
+<i class="bi bi-file-earmark-text"></i>
+                                    CV yükləyin (PDF, DOC, DOCX - max 5MB)
+                                    <sup>*</sup>
+</label>
+<input accept=".pdf,.doc,.docx" class="form-control" id="cv_file" type="file"/>
+</div>
+<div class="form-check mb-4">
+<input class="form-check-input" id="consent" type="checkbox"/>
+<label class="form-check-label" for="consent">
+                                    Şəxsi məlumatlarımın emalına razılıq verirəm.
+                                </label>
+</div>
+<div class="d-flex justify-content-between">
+<button class="btn-back" onclick="showStep('pills-tehsil')" type="button">
+<i class="bi bi-arrow-left"></i> Geri
                                 </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- BÖLMƏ 3: SƏNƏDLƏR VƏ TƏSDİQ -->
-                    <div class="tab-pane fade" id="pills-fayl" role="tabpanel">
-                        <div class="content-card">
-                            <h3 class="content-baslik">Sənədlər və Təsdiq</h3>
-                            <div class="row">
-                                <div class="col-md-12 mb-3">
-                                    <label for="profilSekil" class="form-label"><i class="bi bi-person-bounding-box"></i> Rəsmi profil şəkli (Ağ fonlu rəsmi foto, JPG/PNG - max 2MB) <sup>*</sup></label>
-                                    <input type="file" class="form-control" id="profilSekil" accept=".jpg,.jpeg,.png" required/>
-                                    <div id="profilSekilError" class="field-error">Profil şəkli mütləq yüklənməlidir və həcmi 2 MB-dan çox olmamalıdır.</div>
-                                </div>
-                                <div class="col-md-12 mb-3">
-                                    <label for="cv" class="form-label"><i class="bi bi-file-earmark-text"></i> CV yükləyin (PDF, DOC, DOCX - max 5MB) <sup>*</sup></label>
-                                    <input type="file" class="form-control" id="cv" accept=".doc,.docx,.pdf" required/>
-                                    <div id="cvError" class="field-error">CV sənədi mütləq yüklənməlidir və həcmi 5 MB-dan çox olmamalıdır.</div>
-                                </div>
-                                <div class="col-md-12 mt-4 d-flex gap-2">
-                                    <button type="button" class="btn btn-outline-secondary px-4" style="border-radius: 8px;" onclick="document.getElementById('pills-tehsil-tab').click();">
-                                        <i class="fas fa-arrow-left"></i>
-                                    </button>
-                                    <button type="submit" class="btn-submit">Qeydiyyatı tamamla</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </form>
-        </div>
-    </div>
+<button class="btn-submit" type="submit">
+                                    Qeydiyyatı tamamla
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
 </div>
 
-<!-- Uğurlu Qeydiyyat Modalı -->
-<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="border-radius: 13px; border: none; padding: 1.5rem; text-align: center;">
-      <div class="modal-body">
-        <div style="width: 70px; height: 70px; background: rgba(215, 9, 139, 0.1); color: rgba(215, 9, 139, .85); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.2rem auto;">
-            <i class="fas fa-check"></i>
-        </div>
-        <h4 style="font-weight: 700; color: #333; margin-bottom: 0.8rem;">Təbriklər!</h4>
-        <p style="color: #666; font-size: 1rem; margin-bottom: 1.5rem;">Qeydiyyat məlumatlarınız uğurla qəbul edildi.</p>
-        <button type="button" class="btn" data-bs-dismiss="modal" style="background-color: rgba(215, 9, 139, .85); color: #fff; padding: 0.7rem 2rem; border-radius: 8px; font-weight: 600; width: 100%;">Bağla</button>
-      </div>
-    </div>
-  </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    window.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' && e.target.nodeName !== 'TEXTAREA') {
-            e.preventDefault();
-        }
-    });
 
-    const dogumInput = document.getElementById('dogumtarixi');
-    dogumInput.addEventListener('input', function() {
-        let v = this.value.replace(/\D/g, '');
-        if (v.length > 8) v = v.slice(0, 8);
-        if (v.length >= 5) {
-            this.value = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4);
-        } else if (v.length >= 3) {
-            this.value = v.slice(0, 2) + '/' + v.slice(2);
-        } else {
-            this.value = v;
-        }
-        validateDogum();
-    });
-
-    const rayonlarMap = {
-        '9': [
-            'Binəqədi rayonu', 'Qaradağ rayonu', 'Nərimanov rayonu', 'Nəsimi rayonu', 
-            'Nizami rayonu', 'Pirallahı rayonu', 'Sabunçu rayonu', 'Səbail rayonu', 
-            'Suraxanı rayonu', 'Xətai rayonu', 'Xəzər rayonu', 'Yasamal rayonu'
-        ],
-        '15': [ 
-            'Naxçıvan şəhəri', 'Babək rayonu', 'Culfa rayonu', 'Kəngərli rayonu', 
-            'Ordubad rayonu', 'Sədərək rayonu', 'Şahbuz rayonu', 'Şərur rayonu'
-        ]
-    };
-
-    const seherEl = document.getElementById('seher');
-    const rayonEl = document.getElementById('rayon');
-    seherEl.addEventListener('change', function () {
-        const val = this.value;
-        rayonEl.innerHTML = '<option value="">-Seçim edin-</option>';
-        if (rayonlarMap[val]) {
-            rayonEl.disabled = false;
-            rayonlarMap[val].forEach(r => {
-                const opt = document.createElement('option');
-                opt.value = r;
-                opt.textContent = r;
-                rayonEl.appendChild(opt);
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL = 'https://copekdsrirdjbimqvhle.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0GHV14iDhhwDZliBD4h6yQ_YR6oKzdt';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let classifiers = [];
+const languageOptions = [
+    ['english','İngilis dili'],['russian','Rus dili'],['turkish','Türk dili'],
+    ['german','Alman dili'],['french','Fransız dili'],['spanish','İspan dili'],
+    ['italian','İtalyan dili'],['arabic','Ərəb dili'],['persian','Fars dili'],
+    ['chinese','Çin dili'],['other','Digər dil'],['none','Xarici dil bilmirəm']
+];
+const skillOptions = [
+    ['office','MS Office (Word, Excel, PowerPoint)'],
+    ['google_workspace','Google Workspace (Docs, Sheets)'],
+    ['design','Qrafik dizayn (Photoshop, Canva və s.)'],
+    ['video_editing','Video montaj'],['smm','Sosial media / SMM'],
+    ['programming','Proqramlaşdırma'],['analytics','Məlumat analitikası (Excel, Power BI və s.)'],
+    ['accounting','Mühasibat proqramları (1C və s.)'],['other','Digər']
+];
+const hobbyOptions = [
+    ['reading','Kitab oxumaq'],['intellectual_games','İntellektual oyunlar (şahmat və s.)'],
+    ['sports','İdman'],['music','Musiqi'],['art_design','Rəsm və dizayn'],
+    ['theatre','Teatr və səhnə'],['photo_video','Fotoqrafiya və video'],
+    ['technology','Texnologiya və İT'],['social','Sosial layihələr və xeyriyyəçilik'],
+    ['travel','Səyahət və təbiət'],['other','Digər']
+];
+function rows(category) { return classifiers.filter(x => x.category === category); }
+function fillSelect(id, items, placeholder, valueField='id') {
+    const el=document.getElementById(id); if(!el)return;
+    el.innerHTML=''; el.add(new Option(placeholder,''));
+    items.forEach(item=>el.add(new Option(item.name,item[valueField])));
+}
+function makeCheckbox(container, name, value, labelText, extraClass='') {
+    const label=document.createElement('label'); label.className='multi-check-item '+extraClass;
+    const input=document.createElement('input'); input.type='checkbox'; input.name=name; input.value=value;
+    label.append(input,document.createTextNode(' '+labelText)); container.append(label);
+    return input;
+}
+function addOtherInput(container, id, placeholder, min, max) {
+    const input=document.createElement('input'); input.type='text'; input.id=id;
+    input.className='form-control form-control-sm mt-2'; input.placeholder=placeholder;
+    input.minLength=min; input.maxLength=max; input.hidden=true;
+    container.append(input); return input;
+}
+function renderLanguages() {
+    const el=document.getElementById('languages_container'); el.innerHTML='';
+    const dbLanguages=rows('language'); const levels=rows('language_level');
+    const levelSelectOptions=[['a1_a2','Başlanğıc (A1–A2)'],['b1_b2','Sərbəst (B1–B2)'],['c1_c2','Peşəkar (C1–C2)']];
+    let otherCount=0;
+    const noneCode='none';
+    languageOptions.forEach(([code,labelText])=>{
+        const dbRow=dbLanguages.find(x=>x.code===code);
+        const row=document.createElement('div'); row.className='language-row';
+        const check=makeCheckbox(row,'language_ids[]',dbRow?dbRow.id:code,labelText);
+        check.dataset.code=code;
+        if(code===noneCode) check.classList.add('language-none');
+        if(code!=='none') {
+            const select=document.createElement('select'); select.className='form-select form-select-sm language-level-select';
+            select.name='language_levels['+(dbRow?dbRow.id:code)+']'; select.disabled=true; select.required=false;
+            select.add(new Option('Səviyyə seçin',''));
+            levelSelectOptions.forEach(([v,t])=>select.add(new Option(t,v)));
+            row.append(select);
+            check.addEventListener('change',()=>{
+                select.disabled=!check.checked; select.required=check.checked;
+                if(!check.checked)select.value='';
+                if(code==='other') otherInput.hidden=!check.checked;
+                updateLanguageLocks();
             });
-        } else {
-            rayonEl.disabled = true;
-        }
-    });
-
-    const finInput = document.getElementById('fin');
-    const finError = document.getElementById('finError');
-    const finInfoToggle = document.getElementById('finInfoToggle');
-    const finInfoBox = document.getElementById('finInfoBox');
-    const movcudFinler = ['1111111', '5AB12CD'];
-
-    finInfoToggle.addEventListener('click', function () {
-        finInfoBox.style.display = (finInfoBox.style.display === 'block') ? 'none' : 'block';
-    });
-
-    finInput.addEventListener('input', function () {
-        this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        validateFin();
-    });
-
-    const seviyyeMap = {
-        'Ümumi təhsil': ['Ümumi orta (9 illik)', 'Tam orta (11 illik)'],
-        'Peşə təhsili': ['İlk peşə', 'Texniki peşə', 'Yüksək texniki peşə'],
-        'Orta ixtisas təhsili': ['Kollec'],
-        'Ali təhsil': ['Bakalavriat', 'Magistratura', 'Doktorantura']
-    };
-
-    const muessiseMap = {
-        'Ümumi təhsil': ['Bakı şəhəri 132-134 nömrəli Təhsil Kompleksi', 'Akademik Zərifə Əliyeva adına lisey', 'Bakı Türk Anadolu Liseyi', 'Digər (Məktəb / Lisey / Gimnaziya)'],
-        'Peşə təhsili': ['Sənaye və İnnovasiyalar üzrə Bakı Dövlət Peşə Təhsil Mərkəzi', 'Turizm və Sosial Xidmətlər üzrə Bakı Dövlət Peşə Təhsil Mərkəzi', 'Təhsil Nazirliyinin Sənaye Peşə Təhsil Mərkəzi', 'Digər'],
-        'Orta ixtisas təhsili': ['Bakı Dövlət Sosial-İqtisadi Kolleci', 'Azərbaycan Dövlət Pedaqoji Kolleci', 'Bakı İdarəetmə və Texnologiya Kolleci', 'Azərbaycan Maliyyə-İqtisad Kolleci', 'Bakı Tibb Kolleci', 'Digər'],
-        'Ali təhsil': [
-            'Bakı Dövlət Universiteti (BDU)', 'Azərbaycan Dövlət Neft və Sənaye Universiteti (ADNSU)', 'Azərbaycan Texniki Universiteti (AzTU)', 
-            'Azərbaycan Dövlət İqtisad Universiteti (UNEC)', 'Azərbaycan Tibb Universiteti (ATU)', 'Azərbaycan Dillər Universiteti (ADU)', 
-            'Azərbaycan Dövlət Pedaqoji Universiteti (ADPU)', 'Azərbaycan Memarlıq və İnşaat Universiteti (AzMİU)', 'Bakı Mühəndislik Universiteti (BMU)', 
-            'ADA Universiteti', 'Dövlət İdarəçilik Akademiyası (DİA)', 'Milli Aviasiya Akademiyası (MAA)', 'Bakı Slavyan Universiteti (BSU)', 
-            'Azərbaycan Turizm və Menecment Universiteti (ATMU)', 'Bakı Ali Neft Məktəbi (BANM)', 'Xəzər Universiteti', 'Qərbi Kaspi Universiteti', 
-            'Sumqayıt Dövlət Universiteti (SDU)', 'Gəncə Dövlət Universiteti (GDU)', 'Naxçıvan Dövlət Universiteti', 'Qarabağ Universiteti', 'Digər'
-        ]
-    };
-
-    function bindTehsilBlock(block) {
-        const pilleSelect = block.querySelector('.tehsil-pille-select');
-        const seviyyeSelect = block.querySelector('.tehsil-seviyye-select');
-        const muessiseSelect = block.querySelector('.tehsil-muessise-select');
-        const digerWrap = block.querySelector('.diger-muessise-wrap');
-        const digerInput = block.querySelector('.diger-muessise-input');
-
-        pilleSelect.addEventListener('change', function () {
-            const pille = this.value;
-            seviyyeSelect.innerHTML = '<option value="">-Seçim edin-</option>';
-            muessiseSelect.innerHTML = '<option value="">-Seçim edin-</option>';
-            digerWrap.style.display = 'none';
-            digerInput.required = false;
-            
-            if (seviyyeMap[pille]) {
-                seviyyeMap[pille].forEach(lvl => {
-                    const opt = document.createElement('option');
-                    opt.value = lvl;
-                    opt.textContent = lvl;
-                    seviyyeSelect.appendChild(opt);
+            if(code==='other') {
+                const otherInput=document.createElement('input'); otherInput.type='text'; otherInput.className='form-control form-control-sm mt-2';
+                otherInput.placeholder='Dil adı (2–40 hərf)'; otherInput.minLength=2; otherInput.maxLength=40;
+                otherInput.pattern='[A-Za-zƏəĞğİıÖöŞşÜüÇç]+(?:[ -][A-Za-zƏəĞğİıÖöŞşÜüÇç]+)*'; otherInput.hidden=true; otherInput.dataset.otherLanguage='1';
+                const extraWrap=document.createElement('div'); extraWrap.className='other-language-wrap';
+                const addBtn=document.createElement('button'); addBtn.type='button'; addBtn.className='btn-add btn-sm mt-2';
+                addBtn.textContent='Əlavə dil əlavə et'; addBtn.hidden=true;
+                const extraList=document.createElement('div'); extraList.className='extra-language-list';
+                el.append(row,otherInput,addBtn,extraList);
+                check.addEventListener('change',()=>{otherInput.required=check.checked;addBtn.hidden=!check.checked;if(!check.checked){extraList.innerHTML='';otherInput.value='';}});
+                addBtn.addEventListener('click',()=>{
+                    const current=extraList.querySelectorAll('.extra-language-item').length;
+                    if(current>=2){alert('“Digər dil” bölməsində maksimum 3 əlavə dil daxil edə bilərsiniz.');return;}
+                    const item=document.createElement('div');item.className='extra-language-item mt-2';
+                    const name=document.createElement('input');name.type='text';name.className='form-control form-control-sm';name.placeholder='Əlavə dilin adı (2–40 hərf)';name.minLength=2;name.maxLength=40;name.required=true;
+                    name.pattern='[A-Za-zƏəĞğİıÖöŞşÜüÇç]{2,40}';
+                    const level=document.createElement('select');level.className='form-select form-select-sm mt-1';level.required=true;level.add(new Option('Səviyyə seçin',''));
+                    levelSelectOptions.forEach(([v,t])=>level.add(new Option(t,v)));
+                    const remove=document.createElement('button');remove.type='button';remove.className='btn-back btn-sm mt-1';remove.textContent='Sil';remove.addEventListener('click',()=>{item.remove();addBtn.disabled=false;});
+                    item.append(name,level,remove);extraList.append(item);
+                    if(extraList.querySelectorAll('.extra-language-item').length>=2)addBtn.disabled=true;
                 });
-            }
-            if (muessiseMap[pille]) {
-                muessiseMap[pille].forEach(m => {
-                    const opt = document.createElement('option');
-                    opt.value = m;
-                    opt.textContent = m;
-                    muessiseSelect.appendChild(opt);
-                });
-            }
-        });
-
-        muessiseSelect.addEventListener('change', function () {
-            const isDiger = this.value.includes('Digər');
-            digerWrap.style.display = isDiger ? 'block' : 'none';
-            digerInput.required = isDiger;
-            if (!isDiger) {
-                digerInput.classList.remove('is-invalid-custom', 'is-valid-custom');
-            }
-        });
-
-        block.querySelectorAll('select, input').forEach(el => {
-            el.addEventListener('change', () => setFieldState(el, el.value.trim() !== ''));
-            el.addEventListener('input', () => setFieldState(el, el.value.trim() !== ''));
-        });
-    }
-
-    document.querySelectorAll('.tehsil-block').forEach(bindTehsilBlock);
-
-    const addTehsilBtn = document.getElementById('addTehsilBtn');
-    const tehsilContainer = document.getElementById('tehsilContainer');
-    addTehsilBtn.addEventListener('click', function () {
-        const firstBlock = tehsilContainer.querySelector('.tehsil-block');
-        const newBlock = firstBlock.cloneNode(true);
-        
-        newBlock.querySelectorAll('select').forEach(s => {
-            s.value = '';
-            s.classList.remove('is-invalid-custom', 'is-valid-custom');
-        });
-        newBlock.querySelectorAll('input').forEach(i => {
-            i.value = '';
-            i.classList.remove('is-invalid-custom', 'is-valid-custom');
-        });
-        newBlock.querySelector('.tehsil-seviyye-select').innerHTML = '<option value="">-Əvvəlcə pillə seçin-</option>';
-        newBlock.querySelector('.tehsil-muessise-select').innerHTML = '<option value="">-Əvvəlcə pillə seçin-</option>';
-        newBlock.querySelector('.diger-muessise-wrap').style.display = 'none';
-        newBlock.querySelector('.diger-muessise-input').required = false;
-
-        if (!newBlock.querySelector('.btn-remove-tehsil')) {
-            const rmBtn = document.createElement('button');
-            rmBtn.type = 'button';
-            rmBtn.className = 'btn-remove-tehsil';
-            rmBtn.title = 'Sil';
-            rmBtn.innerHTML = '<i class="fas fa-times"></i>';
-            rmBtn.onclick = function () { newBlock.remove(); };
-            newBlock.appendChild(rmBtn);
-        }
-
-        tehsilContainer.appendChild(newBlock);
-        bindTehsilBlock(newBlock);
-    });
-
-    const merkezCheckboxes = document.querySelectorAll('.dost-merkez-checkbox');
-    const merkezLimitHint = document.getElementById('merkezLimitHint');
-
-    function updateMerkezLimit() {
-        const checkedCount = document.querySelectorAll('.dost-merkez-checkbox:checked').length;
-        merkezCheckboxes.forEach(cb => {
-            if (!cb.checked) {
-                cb.disabled = (checkedCount >= 2);
-                cb.closest('.dost-checkbox-item').classList.toggle('disabled-item', checkedCount >= 2);
-            }
-        });
-        merkezLimitHint.textContent = `Seçilmiş mərkəz sayı: ${checkedCount}/2 (Maksimum 2 fərqli mərkəz)`;
-        validateMerkez();
-    }
-    merkezCheckboxes.forEach(cb => cb.addEventListener('change', updateMerkezLimit));
-
-    document.querySelectorAll('input[name="uygun_vaxt[]"]').forEach(cb => {
-        cb.addEventListener('change', validateVaxt);
-    });
-
-    function setFieldState(el, isValid, errorEl = null) {
-        if (isValid) {
-            el.classList.remove('is-invalid-custom');
-            el.classList.add('is-valid-custom');
-            if (errorEl) errorEl.style.display = 'none';
+            } else el.append(row);
         } else {
-            el.classList.remove('is-valid-custom');
-            el.classList.add('is-invalid-custom');
-            if (errorEl) errorEl.style.display = 'block';
-        }
-        return isValid;
-    }
-
-    const adInput = document.getElementById('ad');
-    const adError = document.getElementById('adError');
-    function validateAd() {
-        const val = adInput.value.trim();
-        const words = val.split(/\s+/).filter(Boolean);
-        const onlyLettersRegex = /^[a-zA-ZəƏıİöÖüÜğĞçÇşŞ\s-]+$/;
-        const isValid = words.length >= 3 && onlyLettersRegex.test(val) && words.every(w => /[a-zA-ZəƏıİöÖüÜğĞçÇşŞ]/.test(w));
-        return setFieldState(adInput, isValid, adError);
-    }
-    adInput.addEventListener('input', validateAd);
-
-    function validateFin() {
-        const val = finInput.value.trim();
-        return setFieldState(finInput, val.length === 7 && !movcudFinler.includes(val), finError);
-    }
-
-    const dogumError = document.getElementById('dogumError');
-    function validateDogum() {
-        const val = dogumInput.value.trim();
-        const regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
-        if (!regex.test(val)) return setFieldState(dogumInput, false, dogumError);
-
-        const parts = val.match(regex);
-        const day = parseInt(parts[1], 10);
-        const month = parseInt(parts[2], 10) - 1;
-        const year = parseInt(parts[3], 10);
-
-        const birthDate = new Date(year, month, day);
-        if (
-            birthDate.getFullYear() !== year ||
-            birthDate.getMonth() !== month ||
-            birthDate.getDate() !== day
-        ) {
-            return setFieldState(dogumInput, false, dogumError);
-        }
-
-        const now = new Date();
-        let age = now.getFullYear() - birthDate.getFullYear();
-        const m = now.getMonth() - birthDate.getMonth();
-        if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) {
-            age--;
-        }
-
-        const isValid = age >= 16 && age <= 29;
-        return setFieldState(dogumInput, isValid, dogumError);
-    }
-    dogumInput.addEventListener('change', validateDogum);
-
-    const cinsInput = document.getElementById('cins');
-    const cinsError = document.getElementById('cinsError');
-    function validateCins() {
-        return setFieldState(cinsInput, cinsInput.value !== '', cinsError);
-    }
-    cinsInput.addEventListener('change', validateCins);
-
-    const validMobileRegex = /^(010|050|051|055|060|070|077|099)\d{7}$/;
-
-    const telefonInput = document.getElementById('telefon');
-    const telefonError = document.getElementById('telefonError');
-    function validateTelefon() {
-        telefonInput.value = telefonInput.value.replace(/\D/g, '');
-        const isValid = validMobileRegex.test(telefonInput.value);
-        if (aileTelInput.value.length > 0) {
-            validateAileTel();
-        }
-        return setFieldState(telefonInput, isValid, telefonError);
-    }
-    telefonInput.addEventListener('input', validateTelefon);
-
-    const emailInput = document.getElementById('email');
-    const emailError = document.getElementById('emailError');
-    function validateEmail() {
-        const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
-        return setFieldState(emailInput, isValid, emailError);
-    }
-    emailInput.addEventListener('input', validateEmail);
-
-    const aileTelInput = document.getElementById('aile_telefon');
-    const aileTelError = document.getElementById('aile_telefonError');
-    function validateAileTel() {
-        aileTelInput.value = aileTelInput.value.replace(/\D/g, '');
-        const isFormatValid = validMobileRegex.test(aileTelInput.value);
-        const isNotSame = aileTelInput.value !== telefonInput.value;
-
-        if (!isFormatValid) {
-            aileTelError.textContent = 'Etibarlı operator kodu (010, 050, 051, 055, 060, 070, 077, 099) ilə başlayan 10 rəqəmli nömrə daxil edin.';
-            return setFieldState(aileTelInput, false, aileTelError);
-        }
-        if (!isNotSame) {
-            aileTelError.textContent = 'Ailə üzvünün nömrəsi namizədin şəxsi mobil nömrəsi ilə eyni ola bilməz.';
-            return setFieldState(aileTelInput, false, aileTelError);
-        }
-        return setFieldState(aileTelInput, true, aileTelError);
-    }
-    aileTelInput.addEventListener('input', validateAileTel);
-
-    const qohumluqInput = document.getElementById('qohumluq');
-    const qohumluqError = document.getElementById('qohumluqError');
-    const qohumluqDigerWrap = document.getElementById('qohumluqDigerWrap');
-    const qohumluqDigerInput = document.getElementById('qohumluq_diger');
-    const qohumluqDigerError = document.getElementById('qohumluqDigerError');
-
-    function validateQohumluq() {
-        const isSelected = qohumluqInput.value !== '';
-        setFieldState(qohumluqInput, isSelected, qohumluqError);
-        if (qohumluqInput.value === 'Digər') {
-            qohumluqDigerWrap.style.display = 'block';
-            return isSelected && validateQohumluqDiger();
-        } else {
-            qohumluqDigerWrap.style.display = 'none';
-            qohumluqDigerInput.value = '';
-            qohumluqDigerInput.classList.remove('is-invalid-custom', 'is-valid-custom');
-            qohumluqDigerError.style.display = 'none';
-            return isSelected;
-        }
-    }
-    function validateQohumluqDiger() {
-        if (qohumluqInput.value !== 'Digər') return true;
-        return setFieldState(qohumluqDigerInput, qohumluqDigerInput.value.trim().length >= 2, qohumluqDigerError);
-    }
-    qohumluqInput.addEventListener('change', validateQohumluq);
-    qohumluqDigerInput.addEventListener('input', validateQohumluqDiger);
-
-    const seherError = document.getElementById('seherError');
-    function validateSeher() {
-        return setFieldState(seherEl, seherEl.value !== '', seherError);
-    }
-    seherEl.addEventListener('change', validateSeher);
-
-    const unvanInput = document.getElementById('unvan');
-    const unvanError = document.getElementById('unvanError');
-    function validateUnvan() {
-        return setFieldState(unvanInput, unvanInput.value.trim().length >= 3, unvanError);
-    }
-    unvanInput.addEventListener('input', validateUnvan);
-
-    const dilContainer = document.getElementById('dilContainer');
-    const dilError = document.getElementById('dilError');
-    const dilDigerCb = document.getElementById('dil_diger_cb');
-    const dilDigerWrap = document.getElementById('dilDigerWrap');
-    const customLangList = document.getElementById('customLangList');
-    const addCustomLangBtn = document.getElementById('addCustomLangBtn');
-    const dilDigerError = document.getElementById('dilDigerError');
-
-    function createCustomLangRow(removable = true) {
-        const row = document.createElement('div');
-        row.className = 'custom-lang-row';
-
-        const nameInput = document.createElement('input');
-        nameInput.type = 'text';
-        nameInput.className = 'form-control custom-lang-name';
-        nameInput.placeholder = 'Dilin adı (Məs: Türk dili)';
-        nameInput.maxLength = 50;
-
-        const levelSelect = document.createElement('select');
-        levelSelect.className = 'form-select custom-lang-level';
-        levelSelect.innerHTML = `
-            <option value="">-Səviyyə-</option>
-            <option value="Başlanğıc (A1-A2)">Başlanğıc (A1-A2)</option>
-            <option value="Sərbəst (B1-B2)">Sərbəst (B1-B2)</option>
-            <option value="Peşəkar (C1-C2)">Peşəkar (C1-C2)</option>
-        `;
-
-        nameInput.addEventListener('input', validateDilDiger);
-        levelSelect.addEventListener('change', validateDilDiger);
-
-        row.appendChild(nameInput);
-        row.appendChild(levelSelect);
-
-        if (removable) {
-            const rmBtn = document.createElement('button');
-            rmBtn.type = 'button';
-            rmBtn.className = 'btn-remove-custom-lang';
-            rmBtn.title = 'Sil';
-            rmBtn.innerHTML = '<i class="fas fa-times"></i>';
-            rmBtn.onclick = function () {
-                row.remove();
-                validateDilDiger();
-            };
-            row.appendChild(rmBtn);
-        }
-
-        customLangList.appendChild(row);
-    }
-
-    addCustomLangBtn.addEventListener('click', function () {
-        createCustomLangRow(true);
-    });
-
-    document.querySelectorAll('.lang-row').forEach(row => {
-        const cb = row.querySelector('.dil-checkbox');
-        const lvlSelect = row.querySelector('.lang-level-select');
-
-        cb.addEventListener('change', function () {
-            if (lvlSelect) {
-                lvlSelect.disabled = !this.checked;
-                if (!this.checked) {
-                    lvlSelect.value = '';
-                    lvlSelect.classList.remove('is-invalid-custom', 'is-valid-custom');
-                }
-            }
-            if (this === dilDigerCb) {
-                if (this.checked) {
-                    dilDigerWrap.style.display = 'block';
-                    if (customLangList.children.length === 0) {
-                        createCustomLangRow(false);
-                    }
-                } else {
-                    dilDigerWrap.style.display = 'none';
-                    customLangList.innerHTML = '';
-                    dilDigerError.style.display = 'none';
-                }
-            }
-            validateDil();
-        });
-
-        if (lvlSelect) {
-            lvlSelect.addEventListener('change', validateDil);
+            row.classList.add('language-none-row'); el.append(row);
+            check.addEventListener('change',updateLanguageLocks);
         }
     });
-
-    function validateDilDiger() {
-        if (!dilDigerCb.checked) return true;
-        const rows = customLangList.querySelectorAll('.custom-lang-row');
-        if (rows.length === 0) return false;
-
-        let allValid = true;
-        rows.forEach(r => {
-            const nameInp = r.querySelector('.custom-lang-name');
-            const lvlSel = r.querySelector('.custom-lang-level');
-            const nameOk = nameInp.value.trim().length >= 2;
-            const lvlOk = lvlSel.value !== '';
-            setFieldState(nameInp, nameOk);
-            setFieldState(lvlSel, lvlOk);
-            if (!nameOk || !lvlOk) allValid = false;
-        });
-
-        dilDigerError.style.display = allValid ? 'none' : 'block';
-        return allValid;
+    function updateLanguageLocks(){
+        const none=el.querySelector('.language-none')?.checked;
+        el.querySelectorAll('input[type=checkbox]').forEach(cb=>{if(cb.dataset.code!=='none')cb.disabled=!!none;});
+        el.querySelectorAll('select').forEach(sel=>{if(none){sel.value='';sel.disabled=true;sel.required=false;}});
     }
-
-    function validateDil() {
-        const checkedBoxes = document.querySelectorAll('.dil-checkbox:checked');
-        if (checkedBoxes.length === 0) {
-            dilError.textContent = 'Ən azı bir xarici dil seçilməlidir.';
-            setFieldState(dilContainer, false, dilError);
-            return false;
+    // Keep DB classifier levels available for future ID mapping; UI uses the requested three bands.
+    el.dataset.levelClassifierIds=levels.map(x=>x.id).join(',');
+}
+function renderOptionGroup(containerId, options, category, name) {
+    const el=document.getElementById(containerId); el.innerHTML='';
+    const dbRows=rows(category);
+    options.forEach(([code,labelText])=>{
+        const dbRow=dbRows.find(x=>x.code===code);
+        const input=makeCheckbox(el,name,dbRow?dbRow.id:code,labelText);
+        input.dataset.code=code;
+        if(code==='other') {
+            const other=addOtherInput(el,containerId+'_other','Digər seçiminizi yazın (2–80 simvol)',2,80);
+            input.addEventListener('change',()=>{other.hidden=!input.checked;other.required=input.checked;});
         }
-
-        let allLevelsSelected = true;
-        checkedBoxes.forEach(cb => {
-            const lvlSelect = cb.closest('.lang-row').querySelector('.lang-level-select');
-            if (lvlSelect) {
-                const hasLevel = lvlSelect.value !== '';
-                setFieldState(lvlSelect, hasLevel);
-                if (!hasLevel) allLevelsSelected = false;
-            }
-        });
-
-        if (!allLevelsSelected) {
-            dilError.textContent = 'Seçilmiş hər bir xarici dil üzrə bilik səviyyəsini qeyd edin.';
-            setFieldState(dilContainer, false, dilError);
-            return false;
+    });
+}
+async function loadClassifiers() {
+    const {data,error}=await supabaseClient.from('classifiers').select('id, category, code, name, parent_id').order('name',{ascending:true});
+    if(error){console.error(error);alert('Seçim məlumatlarını yükləmək mümkün olmadı. Səhifəni yeniləyin.');return;}
+    classifiers=data||[];
+    fillSelect('gender_id',rows('gender'),'-Cins seçin-','code');
+    fillSelect('relationship_code',rows('relationship'),'-Qohumluq dərəcəsi seçin-','code');
+    fillSelect('city_id',rows('city'),'-Şəhər seçin-');
+    fillSelect('education_level',[],'-Əvvəlcə pillə seçin-','code');
+    fillSelect('education_type',rows('education_type'),'-Təhsil formasını seçin-','code');
+    fillSelect('education_status',rows('education_status'),'-Status seçin-','code');
+    renderOptionGroup('skills_container',skillOptions,'skill','skill_ids[]');
+    renderOptionGroup('hobbies_container',hobbyOptions,'hobby','hobby_ids[]');
+    renderChecks('shifts_container',rows('shift'),'shift_ids[]');
+    renderChecks('centers_container',rows('center'),'center_ids[]');
+    renderLanguages();
+    document.getElementById('city_id').addEventListener('change',loadDistricts);
+    document.getElementById('education_pillar').addEventListener('change',loadEducationLevels);
+    document.getElementById('centers_container').addEventListener('change',limitCenters);
+}
+function renderChecks(containerId,data,name){
+    const el=document.getElementById(containerId);if(!el)return;el.innerHTML='';
+    data.forEach(item=>makeCheckbox(el,name,item.id,item.name));
+}
+function loadDistricts(){
+    const cityId=document.getElementById('city_id').value;
+    fillSelect('district_id',rows('district').filter(x=>String(x.parent_id)===String(cityId)),cityId?'-Rayon seçin-':'-Əvvəlcə şəhər seçin-');
+    document.getElementById('district_id').disabled=!cityId;
+}
+function loadEducationLevels(){
+    const pillar=document.getElementById('education_pillar').value;
+    const all=rows('education_level');
+    const compatible={general:['secondary'],college:['vocational'],higher:['bachelor','master','doctorate'],vocational:[]}[pillar]||[];
+    fillSelect('education_level',all.filter(x=>compatible.includes(x.code)),'-Təhsil səviyyəsini seçin-','code');
+}
+function limitCenters(){
+    const checked=[...document.querySelectorAll('#centers_container input:checked')];
+    if(checked.length>2){this.checked=false;alert('Maksimum 2 DOST mərkəzi seçə bilərsiniz.');}
+}
+function updateCounter(id,counterId,max){
+    const field=document.getElementById(id),counter=document.getElementById(counterId);
+    if(field&&counter){const update=()=>counter.textContent=field.value.length;field.addEventListener('input',update);update();}
+}
+function validateRequiredGroup(containerId,message){
+    const el=document.getElementById(containerId);
+    if(!el.querySelector('input[type=checkbox]:checked')){alert(message);el.scrollIntoView({behavior:'smooth',block:'center'});return false;}
+    return true;
+}
+function showStep(stepId){const button=document.querySelector(`[data-bs-target="#${stepId}"]`);if(button)bootstrap.Tab.getOrCreateInstance(button).show();}
+document.getElementById('qeydiyyatform').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!validateRequiredGroup('languages_container','Ən azı bir dil seçin və ya “Xarici dil bilmirəm” seçimini edin.'))return;
+    const none=document.querySelector('#languages_container input[data-code="none"]')?.checked;
+    if(!none){
+        for(const row of document.querySelectorAll('#languages_container .language-row')){
+            const cb=row.querySelector('input[type=checkbox]');const sel=row.querySelector('select');
+            if(cb?.checked&&!sel?.value){alert('Seçdiyiniz hər dil üçün bilik səviyyəsi seçilməlidir.');sel?.focus();return;}
         }
-
-        setFieldState(dilContainer, true, dilError);
-        return validateDilDiger();
-    }
-
-    const komputerContainer = document.getElementById('komputerContainer');
-    const komputerError = document.getElementById('komputerError');
-    const kompDigerCb = document.getElementById('komp_diger_cb');
-    const kompDigerWrap = document.getElementById('komputerDigerWrap');
-    const kompDigerInput = document.getElementById('komputer_diger_text');
-    const kompDigerError = document.getElementById('komputerDigerError');
-
-    document.querySelectorAll('.komputer-checkbox').forEach(cb => {
-        cb.addEventListener('change', function () {
-            if (this === kompDigerCb) {
-                kompDigerWrap.style.display = this.checked ? 'block' : 'none';
-                if (!this.checked) {
-                    kompDigerInput.value = '';
-                    kompDigerInput.classList.remove('is-invalid-custom', 'is-valid-custom');
-                    kompDigerError.style.display = 'none';
-                }
+        const otherCheck=document.querySelector('#languages_container input[data-code="other"]');
+        const otherName=document.querySelector('#languages_container [data-other-language]');
+        if(otherCheck?.checked){
+            const names=[otherName,...document.querySelectorAll('#languages_container .extra-language-item input')];
+            const normalized=names.map(x=>x.value.trim().toLocaleLowerCase('az'));
+            const listed=['ingilis dili','rus dili','türk dili','alman dili','fransız dili','ispan dili','italyan dili','ərəb dili','fars dili','çin dili'];
+            for(let i=0;i<names.length;i++){
+                if(!/^[A-Za-zƏəĞğİıÖöŞşÜüÇç]{2,40}$/.test(names[i].value.trim())){alert('Digər dilin adını 2–40 hərflə daxil edin.');names[i].focus();return;}
+                if(listed.includes(normalized[i])||normalized.indexOf(normalized[i])!==i){alert('Dil təkrarlana bilməz. Fərqli dil adı daxil edin.');names[i].focus();return;}
             }
-            validateKomputer();
-        });
-    });
-
-    function validateKomputerDiger() {
-        if (!kompDigerCb.checked) return true;
-        return setFieldState(kompDigerInput, kompDigerInput.value.trim().length >= 2, kompDigerError);
-    }
-    kompDigerInput.addEventListener('input', validateKomputerDiger);
-
-    function validateKomputer() {
-        const hasChecked = document.querySelectorAll('.komputer-checkbox:checked').length > 0;
-        setFieldState(komputerContainer, hasChecked, komputerError);
-        if (!hasChecked) return false;
-        return validateKomputerDiger();
-    }
-
-    const hobbiContainer = document.getElementById('hobbiContainer');
-    const hobbiError = document.getElementById('hobbiError');
-    const hobDigerCb = document.getElementById('hob_diger_cb');
-    const hobDigerWrap = document.getElementById('hobbiDigerWrap');
-    const hobDigerInput = document.getElementById('hobbi_diger_text');
-    const hobDigerError = document.getElementById('hobbiDigerError');
-
-    document.querySelectorAll('.hobbi-checkbox').forEach(cb => {
-        cb.addEventListener('change', function () {
-            if (this === hobDigerCb) {
-                hobDigerWrap.style.display = this.checked ? 'block' : 'none';
-                if (!this.checked) {
-                    hobDigerInput.value = '';
-                    hobDigerInput.classList.remove('is-invalid-custom', 'is-valid-custom');
-                    hobDigerError.style.display = 'none';
-                }
-            }
-            validateHobbi();
-        });
-    });
-
-    function validateHobbiDiger() {
-        if (!hobDigerCb.checked) return true;
-        return setFieldState(hobDigerInput, hobDigerInput.value.trim().length >= 2, hobDigerError);
-    }
-    hobDigerInput.addEventListener('input', validateHobbiDiger);
-
-    function validateHobbi() {
-        const hasChecked = document.querySelectorAll('.hobbi-checkbox:checked').length > 0;
-        setFieldState(hobbiContainer, hasChecked, hobbiError);
-        if (!hasChecked) return false;
-        return validateHobbiDiger();
-    }
-
-    const shiftContainer = document.getElementById('shiftGridContainer');
-    const vaxtError = document.getElementById('vaxtError');
-    function validateVaxt() {
-        const checked = document.querySelectorAll('input[name="uygun_vaxt[]"]:checked').length > 0;
-        return setFieldState(shiftContainer, checked, vaxtError);
-    }
-
-    const merkezContainer = document.getElementById('merkezContainer');
-    const merkezError = document.getElementById('merkezError');
-    function validateMerkez() {
-        const checked = document.querySelectorAll('.dost-merkez-checkbox:checked').length > 0;
-        return setFieldState(merkezContainer, checked, merkezError);
-    }
-
-    const profilSekilInput = document.getElementById('profilSekil');
-    const profilSekilError = document.getElementById('profilSekilError');
-    function validateProfilSekil() {
-        const valid = profilSekilInput.files[0] && profilSekilInput.files[0].size <= 2 * 1024 * 1024;
-        return setFieldState(profilSekilInput, Boolean(valid), profilSekilError);
-    }
-    profilSekilInput.addEventListener('change', validateProfilSekil);
-
-    const cvInput = document.getElementById('cv');
-    const cvError = document.getElementById('cvError');
-    function validateCv() {
-        const valid = cvInput.files[0] && cvInput.files[0].size <= 5 * 1024 * 1024;
-        return setFieldState(cvInput, Boolean(valid), cvError);
-    }
-    cvInput.addEventListener('change', validateCv);
-
-    function validateAllTehsilBlocks() {
-        let firstInvalidEl = null;
-        document.querySelectorAll('.tehsil-block').forEach(block => {
-            const requiredFields = block.querySelectorAll('[required]');
-            requiredFields.forEach(field => {
-                const valid = field.value.trim() !== '';
-                setFieldState(field, valid);
-                if (!valid && !firstInvalidEl) {
-                    firstInvalidEl = field;
-                }
-            });
-        });
-        return firstInvalidEl;
-    }
-
-    const form = document.getElementById('qeydiyyatform');
-    const alertBox = document.getElementById('demoAlertBox');
-
-    form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        alertBox.classList.add('d-none');
-
-        const tab1Checks = [
-            { valid: validateAd(), el: adInput },
-            { valid: validateFin(), el: finInput },
-            { valid: validateDogum(), el: dogumInput },
-            { valid: validateCins(), el: cinsInput },
-            { valid: validateTelefon(), el: telefonInput },
-            { valid: validateEmail(), el: emailInput },
-            { valid: validateAileTel(), el: aileTelInput },
-            { valid: validateQohumluq(), el: qohumluqInput.value === 'Digər' && !validateQohumluqDiger() ? qohumluqDigerInput : qohumluqInput },
-            { valid: validateSeher(), el: seherEl },
-            { valid: validateUnvan(), el: unvanInput }
-        ];
-
-        const invalidTehsilEl = validateAllTehsilBlocks();
-        const tab2Checks = [
-            { valid: !invalidTehsilEl, el: invalidTehsilEl },
-            { valid: validateDil(), el: dilDigerCb.checked && !validateDilDiger() ? customLangList : dilContainer },
-            { valid: validateKomputer(), el: kompDigerCb.checked && !validateKomputerDiger() ? kompDigerInput : komputerContainer },
-            { valid: validateHobbi(), el: hobDigerCb.checked && !validateHobbiDiger() ? hobDigerInput : hobbiContainer },
-            { valid: validateVaxt(), el: shiftContainer },
-            { valid: validateMerkez(), el: merkezContainer }
-        ];
-
-        const tab3Checks = [
-            { valid: validateProfilSekil(), el: profilSekilInput },
-            { valid: validateCv(), el: cvInput }
-        ];
-
-        const firstInvalidTab1 = tab1Checks.find(item => !item.valid);
-        const firstInvalidTab2 = tab2Checks.find(item => !item.valid);
-        const firstInvalidTab3 = tab3Checks.find(item => !item.valid);
-
-        if (firstInvalidTab1 || firstInvalidTab2 || firstInvalidTab3) {
-            alertBox.classList.remove('d-none');
-
-            let targetTabId = 'pills-sexsi-tab';
-            let targetElement = null;
-
-            if (firstInvalidTab1) {
-                targetTabId = 'pills-sexsi-tab';
-                targetElement = firstInvalidTab1.el;
-            } else if (firstInvalidTab2) {
-                targetTabId = 'pills-tehsil-tab';
-                targetElement = firstInvalidTab2.el;
-            } else {
-                targetTabId = 'pills-fayl-tab';
-                targetElement = firstInvalidTab3.el;
-            }
-
-            const tabTrigger = new bootstrap.Tab(document.getElementById(targetTabId));
-            tabTrigger.show();
-
-            setTimeout(() => {
-                if (targetElement) {
-                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    if (typeof targetElement.focus === 'function') targetElement.focus();
-                }
-            }, 150);
-
-            return;
+            for(const level of document.querySelectorAll('#languages_container .extra-language-item select')){if(!level.value){alert('Əlavə etdiyiniz hər dil üçün səviyyə seçin.');level.focus();return;}}
         }
-
-        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
-        successModal.show();
-    });
+    }
+    if(!validateRequiredGroup('skills_container','Ən azı bir kompüter bacarığı seçin.'))return;
+    if(!validateRequiredGroup('hobbies_container','Ən azı bir hobbi seçin.'))return;
+    for(const id of ['skills_container_other','hobbies_container_other']){
+        const field=document.getElementById(id);if(field&&!field.hidden){const v=field.value.trim();if(v.length<2||v.length>80||!/[A-Za-zƏəĞğİıÖöŞşÜüÇç]/.test(v)){alert('“Digər” sahəsini 2–80 simvol və ən azı bir hərflə doldurun.');field.focus();return;}}
+    }
+    alert('Formun Supabase-ə göndərilməsi növbəti mərhələdə qoşulacaq.');
 });
-</script>
-</body>
+updateCounter('work_experience','work_experience_count',500);
+updateCounter('special_talents','special_talents_count',200);
+document.addEventListener('DOMContentLoaded',loadClassifiers);
+
+</script></body>
 </html>
