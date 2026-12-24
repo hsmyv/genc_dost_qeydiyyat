@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Gənc DOST - Qeydiyyat</title>
+<title>Könüllü DOST — qeydiyyat</title>
+<meta name="description" content="Könüllü DOST — qeydiyyat"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
 <link href="css/style.css" rel="stylesheet"/>
@@ -17,8 +18,9 @@
 <span class="breadcrumb-separator">&gt;</span>
 <span class="breadcrumb-current">“Gənc DOST” Qeydiyyat</span>
 </div>
+<section class="content-card" id="program_select"><h1 class="content-baslik">Altproqramı seçin</h1><div class="row"><div class="col-md-6 mb-3"><button type="button" class="program-card" id='pick_genc' disabled><strong>Gənc DOST</strong><span>16–29 yaş. Qeydiyyat açıqdır.</span></button></div><div class="col-md-6 mb-3"><button type="button" class="program-card"  disabled><strong>İnklüziv DOST</strong><span>16–35 yaş. Hazırlanır.</span></button></div><div class="col-md-6 mb-3"><button type="button" class="program-card"  disabled><strong>Digi DOST</strong><span>16–29 yaş. Hazırlanır.</span></button></div><div class="col-md-6 mb-3"><button type="button" class="program-card"  disabled><strong>Tele DOST</strong><span>16–29 yaş. Hazırlanır.</span></button></div></div></section>
 <!-- Main layout -->
-<div class="row g-4">
+<div class="row g-4" id="app" hidden>
 <!-- Sidebar -->
 <div class="col-lg-4">
 <aside class="qeydiyyat-sidebar">
@@ -34,17 +36,17 @@
                     dilində yazılması vacibdir.
                 </p>
 <div class="nav flex-column nav-pills" role="tablist">
-<button class="sidebar-nav-btn active" data-bs-target="#pills-sexsi" data-bs-toggle="pill" type="button">
+<button class="sidebar-nav-btn active" data-bs-target="#pills-sexsi" type="button">
 <i class="bi bi-person-badge"></i>
                         1. Şəxsi məlumatlar
                         <i class="bi bi-chevron-right arrow"></i>
 </button>
-<button class="sidebar-nav-btn" data-bs-target="#pills-tehsil" data-bs-toggle="pill" type="button">
+<button class="sidebar-nav-btn" data-bs-target="#pills-tehsil" type="button">
 <i class="bi bi-journal-bookmark"></i>
                         2. Təhsil, Bacarıq və Vaxt
                         <i class="bi bi-chevron-right arrow"></i>
 </button>
-<button class="sidebar-nav-btn" data-bs-target="#pills-fayl" data-bs-toggle="pill" type="button">
+<button class="sidebar-nav-btn" data-bs-target="#pills-fayl" type="button">
 <i class="bi bi-file-earmark-arrow-up"></i>
                         3. Sənədlər və Təsdiq
                         <i class="bi bi-chevron-right arrow"></i>
@@ -68,19 +70,19 @@
                                         Soyadı, adı, atasının adı (S.A.A.)
                                         <sup>*</sup>
 </label>
-<input class="form-control" placeholder="Məs: Əliyev Vəli Həsən oğlu" type="text"/>
+<input class="form-control" id="full_name" maxlength="100" placeholder="Məs: Əliyev Vəli Həsən oğlu" type="text"/>
 </div>
 <div class="col-md-6 mb-3">
 <label class="form-label">
                                         FİN kod <sup>*</sup>
 </label>
-<input class="form-control" placeholder="Məs: 5AB12CD" type="text"/>
+<input class="form-control" id="fin" maxlength="7" autocapitalize="characters" placeholder="Məs: 5AB12CD" type="text"/>
 </div>
 <div class="col-md-6 mb-3">
 <label class="form-label">
                                         Doğum tarixi <sup>*</sup>
 </label>
-<input class="form-control" placeholder="dd/mm/yyyy" type="text"/>
+<input class="form-control" id="birth_date" type="date"/>
 </div>
 <div class="col-md-6 mb-3">
 <label class="form-label">
@@ -92,19 +94,19 @@
 <label class="form-label">
                                         Şəxsi mobil telefon <sup>*</sup>
 </label>
-<input class="form-control" placeholder="050xxxxxxx" type="text"/>
+<input class="form-control" id="phone" placeholder="99450xxxxxxx" type="tel" inputmode="numeric"/>
 </div>
 <div class="col-md-6 mb-3">
 <label class="form-label">
                                         E-poçt ünvanı <sup>*</sup>
 </label>
-<input class="form-control" placeholder="example@mail.com" type="email"/>
+<input class="form-control" id="email" maxlength="100" placeholder="example@mail.com" type="email"/>
 </div>
 <div class="col-md-6 mb-3">
 <label class="form-label">
                                         Ailə üzvünün mobil nömrəsi <sup>*</sup>
 </label>
-<input class="form-control" placeholder="050xxxxxxx" type="text"/>
+<input class="form-control" id="family_phone" placeholder="99450xxxxxxx" type="tel" inputmode="numeric"/>
 </div>
 <div class="col-md-6 mb-3">
 <label class="form-label">
@@ -128,7 +130,7 @@
 <label class="form-label">
                                         Qeydiyyat ünvanı <sup>*</sup>
 </label>
-<input class="form-control" placeholder="Qeydiyyat ünvanınızı daxil edin" type="text"/>
+<input class="form-control" id="registration_address" maxlength="200" placeholder="Qeydiyyat ünvanınızı daxil edin" type="text"/>
 </div>
 </div>
 <div class="text-end mt-3">
@@ -145,47 +147,8 @@
 <h3 class="content-baslik">
                                 Təhsil məlumatları
                             </h3>
-<div class="row">
-<div class="col-md-4 mb-3">
-<label class="form-label">
-                                        Təhsil pilləsi <sup>*</sup>
-</label>
-<select class="form-select" id="education_pillar">
-<option value="">-Seçim edin-</option>
-<option value="general">Ümumi təhsil</option>
-<option value="vocational">Peşə təhsili</option>
-<option value="college">Orta ixtisas təhsili</option>
-<option value="higher">Ali təhsil</option>
-</select>
-</div>
-<div class="col-md-4 mb-3">
-<label class="form-label">
-                                        Təhsil səviyyəsi <sup>*</sup>
-</label>
-<select class="form-select" id="education_level"><option value="">-Əvvəlcə pillə seçin-</option></select>
-</div>
-<div class="col-md-4 mb-3">
-<label class="form-label">
-                                        Təhsil forması <sup>*</sup>
-</label>
-<select class="form-select" id="education_type"><option value="">-Seçim edin-</option></select>
-</div>
-<div class="col-md-4 mb-3">
-<label class="form-label">Status <sup>*</sup></label>
-<select class="form-select" id="education_status"><option value="">-Seçim edin-</option></select>
-</div>
-<div class="col-md-8 mb-3">
-<label class="form-label">İxtisas <sup>*</sup></label>
-<input class="form-control" id="specialty_other" placeholder="İxtisasınızı qeyd edin" type="text"/>
-</div>
-<div class="col-12 mb-3">
-<label class="form-label">
-                                        Təhsil müəssisəsi <sup>*</sup>
-</label>
-<input class="form-control" id="institution_other" maxlength="150" placeholder="Təhsil müəssisəsinin adını daxil edin" type="text"/>
-</div>
-</div>
-<button class="btn-add" type="button">
+<div id="educations"></div>
+<button class="btn-add" id="add_education" type="button">
 <i class="bi bi-plus-circle"></i>
                                 Növbəti təhsil pilləsi əlavə et
                             </button>
@@ -227,50 +190,13 @@
 <label class="form-label">
                                 Uyğun vaxt növbələri <sup>*</sup>
 </label>
-<div class="shift-grid mb-3" id="shifts_container">
-<label class="shift-card">
-<input type="checkbox"/>
-<span><strong>I növbə:</strong> 09:00–12:00</span>
-</label>
-<label class="shift-card">
-<input type="checkbox"/>
-<span><strong>II növbə:</strong> 12:00–15:00</span>
-</label>
-<label class="shift-card">
-<input type="checkbox"/>
-<span><strong>III növbə:</strong> 15:00–18:00</span>
-</label>
-</div>
+<div class="shift-grid mb-3" id="shifts_container"></div>
 <label class="form-label">
                                 Fəaliyyət göstərmək istədiyiniz DOST Mərkəzləri
                                 (Maksimum 2) <sup>*</sup>
 </label>
-<div class="dost-merkezleri-container" id="centers_container">
-<label class="multi-check-item">
-<input type="checkbox"/> 1 saylı Bakı DOST Mərkəzi
-                                </label>
-<label class="multi-check-item">
-<input type="checkbox"/> 2 saylı Bakı DOST Mərkəzi
-                                </label>
-<label class="multi-check-item">
-<input type="checkbox"/> 3 saylı Bakı DOST Mərkəzi
-                                </label>
-<label class="multi-check-item">
-<input type="checkbox"/> 4 saylı Bakı DOST Mərkəzi
-                                </label>
-<label class="multi-check-item">
-<input type="checkbox"/> 5 saylı Bakı DOST Mərkəzi
-                                </label>
-<label class="multi-check-item">
-<input type="checkbox"/> Abşeron DOST Mərkəzi
-                                </label>
-<label class="multi-check-item">
-<input type="checkbox"/> Qarabağ Regional DOST Mərkəzi
-                                </label>
-<label class="multi-check-item">
-<input type="checkbox"/> Naxçıvan Regional DOST Mərkəzi
-                                </label>
-</div>
+<div class="dost-merkezleri-container" id="centers_container"></div>
+<div class="form-text" id="center_count" role="status">Seçilmiş: 0/2</div>
 <div class="d-flex justify-content-between mt-4">
 <button class="btn-back" onclick="showStep('pills-sexsi')" type="button">
 <i class="bi bi-arrow-left"></i> Geri
@@ -307,9 +233,10 @@
 <div class="form-check mb-4">
 <input class="form-check-input" id="consent" type="checkbox"/>
 <label class="form-check-label" for="consent">
-                                    Şəxsi məlumatlarımın emalına razılıq verirəm.
+                                    Fərdi məlumatlarımın emalına razıyam (<a href="mexfilik.html" target="_blank" rel="noopener">məxfilik siyasəti</a>).
                                 </label>
 </div>
+<div class="alert alert-danger" id="form_error" role="alert" hidden></div>
 <div class="d-flex justify-content-between">
 <button class="btn-back" onclick="showStep('pills-tehsil')" type="button">
 <i class="bi bi-arrow-left"></i> Geri
@@ -329,203 +256,5 @@
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SUPABASE_URL = 'https://copekdsrirdjbimqvhle.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_0GHV14iDhhwDZliBD4h6yQ_YR6oKzdt';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-let classifiers = [];
-const languageOptions = [
-    ['english','İngilis dili'],['russian','Rus dili'],['turkish','Türk dili'],
-    ['german','Alman dili'],['french','Fransız dili'],['spanish','İspan dili'],
-    ['italian','İtalyan dili'],['arabic','Ərəb dili'],['persian','Fars dili'],
-    ['chinese','Çin dili'],['other','Digər dil'],['none','Xarici dil bilmirəm']
-];
-const skillOptions = [
-    ['office','MS Office (Word, Excel, PowerPoint)'],
-    ['google_workspace','Google Workspace (Docs, Sheets)'],
-    ['design','Qrafik dizayn (Photoshop, Canva və s.)'],
-    ['video_editing','Video montaj'],['smm','Sosial media / SMM'],
-    ['programming','Proqramlaşdırma'],['analytics','Məlumat analitikası (Excel, Power BI və s.)'],
-    ['accounting','Mühasibat proqramları (1C və s.)'],['other','Digər']
-];
-const hobbyOptions = [
-    ['reading','Kitab oxumaq'],['intellectual_games','İntellektual oyunlar (şahmat və s.)'],
-    ['sports','İdman'],['music','Musiqi'],['art_design','Rəsm və dizayn'],
-    ['theatre','Teatr və səhnə'],['photo_video','Fotoqrafiya və video'],
-    ['technology','Texnologiya və İT'],['social','Sosial layihələr və xeyriyyəçilik'],
-    ['travel','Səyahət və təbiət'],['other','Digər']
-];
-function rows(category) { return classifiers.filter(x => x.category === category); }
-function fillSelect(id, items, placeholder, valueField='id') {
-    const el=document.getElementById(id); if(!el)return;
-    el.innerHTML=''; el.add(new Option(placeholder,''));
-    items.forEach(item=>el.add(new Option(item.name,item[valueField])));
-}
-function makeCheckbox(container, name, value, labelText, extraClass='') {
-    const label=document.createElement('label'); label.className='multi-check-item '+extraClass;
-    const input=document.createElement('input'); input.type='checkbox'; input.name=name; input.value=value;
-    label.append(input,document.createTextNode(' '+labelText)); container.append(label);
-    return input;
-}
-function addOtherInput(container, id, placeholder, min, max) {
-    const input=document.createElement('input'); input.type='text'; input.id=id;
-    input.className='form-control form-control-sm mt-2'; input.placeholder=placeholder;
-    input.minLength=min; input.maxLength=max; input.hidden=true;
-    container.append(input); return input;
-}
-function renderLanguages() {
-    const el=document.getElementById('languages_container'); el.innerHTML='';
-    const dbLanguages=rows('language'); const levels=rows('language_level');
-    const levelSelectOptions=[['a1_a2','Başlanğıc (A1–A2)'],['b1_b2','Sərbəst (B1–B2)'],['c1_c2','Peşəkar (C1–C2)']];
-    let otherCount=0;
-    const noneCode='none';
-    languageOptions.forEach(([code,labelText])=>{
-        const dbRow=dbLanguages.find(x=>x.code===code);
-        const row=document.createElement('div'); row.className='language-row';
-        const check=makeCheckbox(row,'language_ids[]',dbRow?dbRow.id:code,labelText);
-        check.dataset.code=code;
-        if(code===noneCode) check.classList.add('language-none');
-        if(code!=='none') {
-            const select=document.createElement('select'); select.className='form-select form-select-sm language-level-select';
-            select.name='language_levels['+(dbRow?dbRow.id:code)+']'; select.disabled=true; select.required=false;
-            select.add(new Option('Səviyyə seçin',''));
-            levelSelectOptions.forEach(([v,t])=>select.add(new Option(t,v)));
-            row.append(select);
-            check.addEventListener('change',()=>{
-                select.disabled=!check.checked; select.required=check.checked;
-                if(!check.checked)select.value='';
-                if(code==='other') otherInput.hidden=!check.checked;
-                updateLanguageLocks();
-            });
-            if(code==='other') {
-                const otherInput=document.createElement('input'); otherInput.type='text'; otherInput.className='form-control form-control-sm mt-2';
-                otherInput.placeholder='Dil adı (2–40 hərf)'; otherInput.minLength=2; otherInput.maxLength=40;
-                otherInput.pattern='[A-Za-zƏəĞğİıÖöŞşÜüÇç]+(?:[ -][A-Za-zƏəĞğİıÖöŞşÜüÇç]+)*'; otherInput.hidden=true; otherInput.dataset.otherLanguage='1';
-                const extraWrap=document.createElement('div'); extraWrap.className='other-language-wrap';
-                const addBtn=document.createElement('button'); addBtn.type='button'; addBtn.className='btn-add btn-sm mt-2';
-                addBtn.textContent='Əlavə dil əlavə et'; addBtn.hidden=true;
-                const extraList=document.createElement('div'); extraList.className='extra-language-list';
-                el.append(row,otherInput,addBtn,extraList);
-                check.addEventListener('change',()=>{otherInput.required=check.checked;addBtn.hidden=!check.checked;if(!check.checked){extraList.innerHTML='';otherInput.value='';}});
-                addBtn.addEventListener('click',()=>{
-                    const current=extraList.querySelectorAll('.extra-language-item').length;
-                    if(current>=2){alert('“Digər dil” bölməsində maksimum 3 əlavə dil daxil edə bilərsiniz.');return;}
-                    const item=document.createElement('div');item.className='extra-language-item mt-2';
-                    const name=document.createElement('input');name.type='text';name.className='form-control form-control-sm';name.placeholder='Əlavə dilin adı (2–40 hərf)';name.minLength=2;name.maxLength=40;name.required=true;
-                    name.pattern='[A-Za-zƏəĞğİıÖöŞşÜüÇç]{2,40}';
-                    const level=document.createElement('select');level.className='form-select form-select-sm mt-1';level.required=true;level.add(new Option('Səviyyə seçin',''));
-                    levelSelectOptions.forEach(([v,t])=>level.add(new Option(t,v)));
-                    const remove=document.createElement('button');remove.type='button';remove.className='btn-back btn-sm mt-1';remove.textContent='Sil';remove.addEventListener('click',()=>{item.remove();addBtn.disabled=false;});
-                    item.append(name,level,remove);extraList.append(item);
-                    if(extraList.querySelectorAll('.extra-language-item').length>=2)addBtn.disabled=true;
-                });
-            } else el.append(row);
-        } else {
-            row.classList.add('language-none-row'); el.append(row);
-            check.addEventListener('change',updateLanguageLocks);
-        }
-    });
-    function updateLanguageLocks(){
-        const none=el.querySelector('.language-none')?.checked;
-        el.querySelectorAll('input[type=checkbox]').forEach(cb=>{if(cb.dataset.code!=='none')cb.disabled=!!none;});
-        el.querySelectorAll('select').forEach(sel=>{if(none){sel.value='';sel.disabled=true;sel.required=false;}});
-    }
-    // Keep DB classifier levels available for future ID mapping; UI uses the requested three bands.
-    el.dataset.levelClassifierIds=levels.map(x=>x.id).join(',');
-}
-function renderOptionGroup(containerId, options, category, name) {
-    const el=document.getElementById(containerId); el.innerHTML='';
-    const dbRows=rows(category);
-    options.forEach(([code,labelText])=>{
-        const dbRow=dbRows.find(x=>x.code===code);
-        const input=makeCheckbox(el,name,dbRow?dbRow.id:code,labelText);
-        input.dataset.code=code;
-        if(code==='other') {
-            const other=addOtherInput(el,containerId+'_other','Digər seçiminizi yazın (2–80 simvol)',2,80);
-            input.addEventListener('change',()=>{other.hidden=!input.checked;other.required=input.checked;});
-        }
-    });
-}
-async function loadClassifiers() {
-    const {data,error}=await supabaseClient.from('classifiers').select('id, category, code, name, parent_id').order('name',{ascending:true});
-    if(error){console.error(error);alert('Seçim məlumatlarını yükləmək mümkün olmadı. Səhifəni yeniləyin.');return;}
-    classifiers=data||[];
-    fillSelect('gender_id',rows('gender'),'-Cins seçin-','code');
-    fillSelect('relationship_code',rows('relationship'),'-Qohumluq dərəcəsi seçin-','code');
-    fillSelect('city_id',rows('city'),'-Şəhər seçin-');
-    fillSelect('education_level',[],'-Əvvəlcə pillə seçin-','code');
-    fillSelect('education_type',rows('education_type'),'-Təhsil formasını seçin-','code');
-    fillSelect('education_status',rows('education_status'),'-Status seçin-','code');
-    renderOptionGroup('skills_container',skillOptions,'skill','skill_ids[]');
-    renderOptionGroup('hobbies_container',hobbyOptions,'hobby','hobby_ids[]');
-    renderChecks('shifts_container',rows('shift'),'shift_ids[]');
-    renderChecks('centers_container',rows('center'),'center_ids[]');
-    renderLanguages();
-    document.getElementById('city_id').addEventListener('change',loadDistricts);
-    document.getElementById('education_pillar').addEventListener('change',loadEducationLevels);
-    document.getElementById('centers_container').addEventListener('change',limitCenters);
-}
-function renderChecks(containerId,data,name){
-    const el=document.getElementById(containerId);if(!el)return;el.innerHTML='';
-    data.forEach(item=>makeCheckbox(el,name,item.id,item.name));
-}
-function loadDistricts(){
-    const cityId=document.getElementById('city_id').value;
-    fillSelect('district_id',rows('district').filter(x=>String(x.parent_id)===String(cityId)),cityId?'-Rayon seçin-':'-Əvvəlcə şəhər seçin-');
-    document.getElementById('district_id').disabled=!cityId;
-}
-function loadEducationLevels(){
-    const pillar=document.getElementById('education_pillar').value;
-    const all=rows('education_level');
-    const compatible={general:['secondary'],college:['vocational'],higher:['bachelor','master','doctorate'],vocational:[]}[pillar]||[];
-    fillSelect('education_level',all.filter(x=>compatible.includes(x.code)),'-Təhsil səviyyəsini seçin-','code');
-}
-function limitCenters(){
-    const checked=[...document.querySelectorAll('#centers_container input:checked')];
-    if(checked.length>2){this.checked=false;alert('Maksimum 2 DOST mərkəzi seçə bilərsiniz.');}
-}
-function updateCounter(id,counterId,max){
-    const field=document.getElementById(id),counter=document.getElementById(counterId);
-    if(field&&counter){const update=()=>counter.textContent=field.value.length;field.addEventListener('input',update);update();}
-}
-function validateRequiredGroup(containerId,message){
-    const el=document.getElementById(containerId);
-    if(!el.querySelector('input[type=checkbox]:checked')){alert(message);el.scrollIntoView({behavior:'smooth',block:'center'});return false;}
-    return true;
-}
-function showStep(stepId){const button=document.querySelector(`[data-bs-target="#${stepId}"]`);if(button)bootstrap.Tab.getOrCreateInstance(button).show();}
-document.getElementById('qeydiyyatform').addEventListener('submit',e=>{
-    e.preventDefault();
-    if(!validateRequiredGroup('languages_container','Ən azı bir dil seçin və ya “Xarici dil bilmirəm” seçimini edin.'))return;
-    const none=document.querySelector('#languages_container input[data-code="none"]')?.checked;
-    if(!none){
-        for(const row of document.querySelectorAll('#languages_container .language-row')){
-            const cb=row.querySelector('input[type=checkbox]');const sel=row.querySelector('select');
-            if(cb?.checked&&!sel?.value){alert('Seçdiyiniz hər dil üçün bilik səviyyəsi seçilməlidir.');sel?.focus();return;}
-        }
-        const otherCheck=document.querySelector('#languages_container input[data-code="other"]');
-        const otherName=document.querySelector('#languages_container [data-other-language]');
-        if(otherCheck?.checked){
-            const names=[otherName,...document.querySelectorAll('#languages_container .extra-language-item input')];
-            const normalized=names.map(x=>x.value.trim().toLocaleLowerCase('az'));
-            const listed=['ingilis dili','rus dili','türk dili','alman dili','fransız dili','ispan dili','italyan dili','ərəb dili','fars dili','çin dili'];
-            for(let i=0;i<names.length;i++){
-                if(!/^[A-Za-zƏəĞğİıÖöŞşÜüÇç]{2,40}$/.test(names[i].value.trim())){alert('Digər dilin adını 2–40 hərflə daxil edin.');names[i].focus();return;}
-                if(listed.includes(normalized[i])||normalized.indexOf(normalized[i])!==i){alert('Dil təkrarlana bilməz. Fərqli dil adı daxil edin.');names[i].focus();return;}
-            }
-            for(const level of document.querySelectorAll('#languages_container .extra-language-item select')){if(!level.value){alert('Əlavə etdiyiniz hər dil üçün səviyyə seçin.');level.focus();return;}}
-        }
-    }
-    if(!validateRequiredGroup('skills_container','Ən azı bir kompüter bacarığı seçin.'))return;
-    if(!validateRequiredGroup('hobbies_container','Ən azı bir hobbi seçin.'))return;
-    for(const id of ['skills_container_other','hobbies_container_other']){
-        const field=document.getElementById(id);if(field&&!field.hidden){const v=field.value.trim();if(v.length<2||v.length>80||!/[A-Za-zƏəĞğİıÖöŞşÜüÇç]/.test(v)){alert('“Digər” sahəsini 2–80 simvol və ən azı bir hərflə doldurun.');field.focus();return;}}
-    }
-    alert('Formun Supabase-ə göndərilməsi növbəti mərhələdə qoşulacaq.');
-});
-updateCounter('work_experience','work_experience_count',500);
-updateCounter('special_talents','special_talents_count',200);
-document.addEventListener('DOMContentLoaded',loadClassifiers);
-
-</script></body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/app.js"></script></body>
 </html>

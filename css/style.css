@@ -145,3 +145,12 @@ textarea.form-control { min-height:100px; resize:vertical; }
 .other-language-wrap { width:100%; }
 .extra-language-item { display:grid; grid-template-columns:1fr; gap:.35rem; }
 .btn-add:disabled { opacity:.5; cursor:not-allowed; }
+
+.field-error { width:100%; color:#b02a37; font-size:.85rem; margin-top:.25rem; }
+.form-control, .form-select { font-size:1rem; }
+.sidebar-nav-btn:disabled { opacity:.5; }
+.sidebar-nav-btn.completed > i:last-child::before { content:"\F26E"; }
+.program-card { width:100%; height:100%; text-align:left; padding:1.25rem; background:#fff; border:2px solid var(--genc-pink); border-radius:12px; display:flex; flex-direction:column; gap:.4rem; }
+.program-card:disabled { border-color:#d7dce2; color:var(--genc-muted); }
+#languages_container .language-row, #skills_container .language-row, #hobbies_container .language-row { flex-wrap:wrap; }
+[hidden] { display:none !important; }
